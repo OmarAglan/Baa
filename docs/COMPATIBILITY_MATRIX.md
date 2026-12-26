@@ -37,7 +37,7 @@ A project may release independently as long as it stays compatible with the cont
 | `structure-json-v1` | Baa | Baa-LSP, Qalam |
 | `target-spec-v1` | Baa | Takween, PyramidOS experiments |
 | `conformance-v1` | Baa | Baa, future compilers/tools |
-| `freestanding-v0` | Baa | PyramidOS experiments |
+| `freestanding-v0` ([draft](FREESTANDING_V0.md)) | Baa | PyramidOS experiments |
 | `baa-nazm-boundary-v0` | Baa + Nazm | Baa backend, Nazm CLI/API |
 | `nazm-api-v1` | Nazm | embedded default of Baa release builds, API/CLI parity gates |
 | `nazm-capabilities-v1` | Nazm | Baa and Takween cache fingerprints |

@@ -1726,6 +1726,8 @@
 
   *Goal: Make Baa capable of compiling small freestanding objects for PyramidOS and OS-development experiments without pretending that the PyramidOS kernel can immediately move from C/Assembly to Baa.*
 
+  > PyramidOS moved to x86-64 in December 2026. The draft contract in `docs/FREESTANDING_V0.md` (`x86_64-none`) replaces the i386 target in this section once it is approved.
+
   ### Scope Decision
 
 * \[ ] **Baa v0.9 is not an OS-dev-ready release by itself** — v0.9 freezes the hosted language/toolchain baseline and only plans the freestanding path.

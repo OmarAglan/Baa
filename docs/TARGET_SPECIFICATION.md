@@ -112,6 +112,9 @@ Freestanding targets must not assume:
 
 ## 6. PyramidOS Requirements
 
+> PyramidOS moved to x86-64 in December 2026. The draft [freestanding-v0](FREESTANDING_V0.md)
+> contract replaces the 32-bit plan below with an `x86_64-none` target once it is approved.
+
 A future PyramidOS target needs:
 
 - 32-bit code generation,

@@ -1193,6 +1193,76 @@ class NazmEmitterTests(unittest.TestCase):
                 text,
             )
 
+    def test_unsigned_and_narrow_division_match_at_every_level(self) -> None:
+        """Division forms the integration corpus cannot carry.
+
+        Every source under tests/integration is part of the assembly surface
+        inventory, and Nazm names no Baa acceptance fixture for ``divq`` or for
+        a 16-bit register move yet.
+        """
+        nazm = _find_nazm()
+        if nazm is None:
+            self.skipTest("Nazm executable is unavailable in this checkout")
+
+        def pressured(name: str, operator: str) -> str:
+            return (
+                f"ط٦٤ {name}(ط٦٤ أ، ط٦٤ ب، ط٦٤ ج، ط٦٤ د، ط٦٤ ه، ط٦٤ و) {{\n"
+                "    ط٦٤ س = أ + ب. ط٦٤ ص = ج + د. ط٦٤ ع = ه + و. ط٦٤ ل = أ * ج.\n"
+                "    ط٦٤ م = ب * د. ط٦٤ ن = ه * أ. ط٦٤ ك = و * ب.\n"
+                f"    ط٦٤ ر = أ {operator} ب. ط٦٤ ز = ج {operator} و.\n"
+                "    إرجع س + ص * ع + ل * م + ن * ك + ر + ز + أ * و + ب * ه + ج * د.\n"
+                "}\n"
+            )
+
+        program = (
+            pressured("قسمة_مضغوطة", "/")
+            + pressured("باقي_مضغوط", "%")
+            + "ط٦٤ قسم_ط(ط٦٤ أ، ط٦٤ ب) { إرجع أ / ب. }\n"
+            "ط٦٤ باق_ط(ط٦٤ أ، ط٦٤ ب) { إرجع أ % ب. }\n"
+            "ص١٦ قسم١٦(ص١٦ أ، ص١٦ ب) { إرجع أ / ب. }\n"
+            "ص١٦ باق١٦(ص١٦ أ، ص١٦ ب) { إرجع أ % ب. }\n"
+            "صحيح الرئيسية(صحيح عدد، نص[] معاملات) {\n"
+            "    ط٦٤ واحد = عدد. ط٦٤ صفر = عدد - ١. ط٦٤ سبعة = عدد * ٧.\n"
+            "    ط٦٤ كبير = ٠ - عدد.\n"
+            "    ط٦٤ متوقع = ١٢٣٢٣٧.\n"
+            "    إذا (قسمة_مضغوطة(واحد * ١٠٠، ٧، ٥٠، ٣، ٤، واحد * ٦) != متوقع) { إرجع ١. }\n"
+            "    متوقع = ١٢٣٢١٩.\n"
+            "    إذا (باقي_مضغوط(واحد * ١٠٠، ٧، ٥٠، ٣، ٤، واحد * ٦) != متوقع) { إرجع ٢. }\n"
+            "    إذا (قسم_ط(سبعة، كبير) != صفر) { إرجع ٣. }\n"
+            "    إذا (باق_ط(سبعة، كبير) != سبعة) { إرجع ٤. }\n"
+            "    إذا (قسم_ط(كبير، كبير) != واحد) { إرجع ٥. }\n"
+            "    ص١٦ سالب = ٠ - عدد.\n"
+            "    ص١٦ أصغر = (٠ - ٣٢٧٦٧) - عدد.\n"
+            "    إذا (قسم١٦(أصغر، سالب) != أصغر) { إرجع ٦. }\n"
+            "    إذا (باق١٦(أصغر، سالب) != ٠) { إرجع ٧. }\n"
+            "    إرجع ٠.\n"
+            "}\n"
+        )
+
+        suffix = ".exe" if os.name == "nt" else ""
+        with tempfile.TemporaryDirectory(prefix="baa_nazm_division_") as temp:
+            work = Path(temp)
+            source = work / "قسمة.baa"
+            source.write_text(program, encoding="utf-8")
+            for level in ("-O0", "-O1", "-O2"):
+                for name, assembler in (
+                    ("nazm", f"--nazm-path={nazm}"),
+                    ("gas", "--assembler=gas"),
+                ):
+                    with self.subTest(level=level, assembler=name):
+                        executable = work / f"division{level}-{name}{suffix}"
+                        build = self.run_baa(
+                            work, level, assembler, str(source), "-o", str(executable)
+                        )
+                        self.assertEqual(build.returncode, 0, build.stderr)
+                        run = subprocess.run(
+                            [str(executable)],
+                            cwd=str(work),
+                            capture_output=True,
+                            timeout=30,
+                        )
+                        self.assertEqual(run.returncode, 0)
+
     def test_global_function_pointer_uses_arabic_data_relocation(self) -> None:
         nazm = _find_nazm()
         if nazm is None:

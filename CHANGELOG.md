@@ -52,6 +52,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
   lowers to `baa_getenv_utf8` in `libbaa_runtime.a`, which reads the Unicode
   environment with `GetEnvironmentVariableW` on Windows and calls `getenv` on
   POSIX.
+- **`INT64_MIN / -1` no longer ends the program**: the IR specification
+  promises that it wraps to `INT64_MIN` and that `INT64_MIN % -1` is `0`, and
+  constant folding did so, but the generated `idivq` trapped at every
+  optimization level. A 64-bit signed division whose operands could be that
+  pair now divides the negated dividend by `1` when the divisor is `-1`,
+  without a branch. Narrower types never trapped, because they are divided at
+  64 bits. Unsigned division and division by zero are unchanged.
+- **Division by a spilled value compiles with Nazm**: under register pressure
+  the divisor moved to the stack, and Nazm divides by a register only, so a
+  valid program failed at `-O1` and `-O2` with
+  `عائق_نظم=عرض_أو_نوع_معامل؛تفصيل=قسمة_موقعة`. A spilled divisor, signed or
+  unsigned, is now loaded into R11 first.
 - **`&&` and `||` short-circuit**: both operands were evaluated at every
   optimization level, in conditions and assignments alike, although the
   language reference promises short-circuit evaluation. A guard such as

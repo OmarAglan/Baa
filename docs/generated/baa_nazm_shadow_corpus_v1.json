@@ -3,7 +3,7 @@
   "compiler": "baa version 0.6.0",
   "source_inventory": {
     "schema": "baa-assembly-surface-v1",
-    "sha256": "cca331507d1eef84824de4815eec223717e7c9b4654b5953ee8b42c3bb968c38"
+    "sha256": "7bd797085b1977e5a4c49ba639ba72e8d204f23deda117b48f5fefe519f01683"
   },
   "status_contract": {
     "emitted": "Baa emitted canonical Arabic Nazm without Latin letters.",
@@ -13,9 +13,9 @@
   },
   "targets": {
     "x86_64-linux": {
-      "source_count": 112,
+      "source_count": 114,
       "summary": {
-        "emitted": 112,
+        "emitted": 114,
         "unsupported": 0,
         "error": 0
       },
@@ -26,7 +26,7 @@
           "source": "examples/error_handling_demo.باء",
           "status": "emitted",
           "exit_code": 0,
-          "sha256": "6ff62e42a23c1c8e9e5c117fbb631d766157f3cabb565a80eadddda51a57f6ea"
+          "sha256": "6b0e6d0ae42d79bcf7dbaa11caa5d12495b21e19616783996aaa3768c03d7e6e"
         },
         {
           "source": "examples/file_copy_small.باء",
@@ -96,6 +96,12 @@
             "--startup=custom"
           ],
           "sha256": "e7f9965d6cdec02d14e51bfa884c39182774d5a1dde66ed5ca9563c8f38ee6fd"
+        },
+        {
+          "source": "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
+          "status": "emitted",
+          "exit_code": 0,
+          "sha256": "7b0d3d1454e1910efdd752fab9739cc116ec6b184c16c3b279ff49ea3697ee90"
         },
         {
           "source": "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
@@ -526,6 +532,12 @@
           "sha256": "d3ccad3757cfd1a5023828a5de9bcee239e3066c7434333c9f1a190db06e2565"
         },
         {
+          "source": "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
+          "status": "emitted",
+          "exit_code": 0,
+          "sha256": "e0d7b3c9fe36d4362f9835c1792a32b669928543e9a71a9f10648b36daf01fef"
+        },
+        {
           "source": "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",
           "status": "emitted",
           "exit_code": 0,
@@ -798,9 +810,9 @@
       ]
     },
     "x86_64-windows": {
-      "source_count": 112,
+      "source_count": 114,
       "summary": {
-        "emitted": 112,
+        "emitted": 114,
         "unsupported": 0,
         "error": 0
       },
@@ -811,7 +823,7 @@
           "source": "examples/error_handling_demo.باء",
           "status": "emitted",
           "exit_code": 0,
-          "sha256": "9c23474e1933772b55af81b83da65ac61ab22bcbffc8ea7a1f1007ac7a2e3877"
+          "sha256": "4562365ea7eb793ba08980584561f3fbb3ea258f324a8ea4e7ebe621e8113b45"
         },
         {
           "source": "examples/file_copy_small.باء",
@@ -881,6 +893,12 @@
             "--startup=custom"
           ],
           "sha256": "13756254d8a3ac5870b49ce184881c5e27e6612f7392cda49e7bb5e29b03e04c"
+        },
+        {
+          "source": "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
+          "status": "emitted",
+          "exit_code": 0,
+          "sha256": "2ed6823a46b07c36793a14c1f6ba933a3abcd59132b0cf5ba65f1a0d56f075ed"
         },
         {
           "source": "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
@@ -1309,6 +1327,12 @@
           "status": "emitted",
           "exit_code": 0,
           "sha256": "77266efd8b3f7c01683900db06d1f296afc7531818288fc7150d106c6d59e10d"
+        },
+        {
+          "source": "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
+          "status": "emitted",
+          "exit_code": 0,
+          "sha256": "fe042e8595d77974ab05a76c34cdd4fd6b01fc781dfe649e54e75ed0d39c9901"
         },
         {
           "source": "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",

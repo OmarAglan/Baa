@@ -28,6 +28,60 @@ static void isel_lower_binop(ISelCtx *ctx, IRInst *inst, MachineOp mop)
 }
 
 /**
+ * @brief هل قد تكون القسمة الموقّعة INT64_MIN / -1 فيطلق idivq استثناءً؟
+ *
+ * الأنواع الأضيق تُوسَّع إلى ٦٤ بت قبل القسمة فلا يطفح حاصلها. ومعامل ثابت
+ * معروف يكفي لاستبعاد الحالة.
+ */
+static bool isel_sdiv_may_overflow(int bits, const MachineOperand *lhs, const MachineOperand *rhs)
+{
+    if (bits != 64)
+        return false;
+    if (rhs->kind == MACH_OP_IMM && rhs->data.imm != -1)
+        return false;
+    if (lhs->kind == MACH_OP_IMM && lhs->data.imm != INT64_MIN)
+        return false;
+    return true;
+}
+
+/**
+ * @brief تحضير قسمة موقّعة ٦٤ بت لا تطلق استثناءً عند INT64_MIN / -1، دون تفريع.
+ *
+ * عندما يكون المقسوم عليه -1 نقسم سالب المقسوم على 1، فيلتف INT64_MIN إلى نفسه
+ * ويكون الباقي صفراً. وفي غير ذلك لا يتغير أي من المعاملين:
+ *
+ *   ع = (المقسوم عليه == -1) ? 1 : 0
+ *   المقسوم عليه += 2 * ع
+ *   المقسوم -= 2 * ع * المقسوم
+ *
+ * يُستعمل RDX مؤقتاً لأن cqo يكتبه بعد ذلك. ويُحمَّل RAX أخيراً لأن نقل قيمة
+ * مسرّبة إلى أخرى قد يمر عبره.
+ *
+ * @return المقسوم عليه الآمن، والمقسوم في RAX.
+ */
+static MachineOperand isel_emit_safe_sdiv64_operands(ISelCtx *ctx, MachineOperand rax,
+                                                     MachineOperand rdx, MachineOperand lhs,
+                                                     MachineOperand divisor)
+{
+    MachineOperand rdx8 = mach_op_vreg(-5, 8);
+    MachineOperand safe = mach_op_vreg(mach_func_alloc_vreg(ctx->mfunc), 64);
+
+    isel_emit_comment(ctx, MACH_MOV, safe, divisor, mach_op_none(),
+                      "// قسمة: حماية من INT64_MIN / -1");
+    isel_emit(ctx, MACH_CMP, mach_op_none(), safe, mach_op_imm(-1, 64));
+    isel_emit(ctx, MACH_SETE, rdx8, mach_op_none(), mach_op_none());
+    isel_emit(ctx, MACH_MOVZX, rdx, rdx8, mach_op_none());
+    isel_emit(ctx, MACH_ADD, safe, safe, rdx);
+    isel_emit(ctx, MACH_ADD, safe, safe, rdx);
+
+    isel_emit(ctx, MACH_MOV, rax, lhs, mach_op_none());
+    isel_emit(ctx, MACH_IMUL, rdx, rdx, rax);
+    isel_emit(ctx, MACH_SUB, rax, rax, rdx);
+    isel_emit(ctx, MACH_SUB, rax, rax, rdx);
+    return safe;
+}
+
+/**
  * @brief خفض عملية القسمة والباقي.
  *
  * القسمة في x86-64 تستخدم idiv:
@@ -40,6 +94,7 @@ static void isel_lower_binop(ISelCtx *ctx, IRInst *inst, MachineOp mop)
  * →  mov vreg_dst, lhs
  *    cqo
  *    idiv rhs
+ *    (وللنوع ٦٤ بت تسبقها حماية INT64_MIN / -1)
  *    (الناتج في vreg_dst لحاصل القسمة أو vreg مؤقت للباقي)
  */
 static void isel_lower_div(ISelCtx *ctx, IRInst *inst, bool is_mod)
@@ -66,10 +121,6 @@ static void isel_lower_div(ISelCtx *ctx, IRInst *inst, bool is_mod)
     MachineOperand rax = mach_op_vreg(-2, 64);
     MachineOperand rdx = mach_op_vreg(-5, 64);
 
-    // نقل المقسوم إلى RAX
-    isel_emit_comment(ctx, MACH_MOV, rax, lhs, mach_op_none(),
-                      is_mod ? "// باقي: تحضير المقسوم في RAX" : "// قسمة: تحضير المقسوم في RAX");
-
     bool is_unsigned = false;
     if (inst->type)
     {
@@ -84,6 +135,16 @@ static void isel_lower_div(ISelCtx *ctx, IRInst *inst, bool is_mod)
         default:
             break;
         }
+    }
+
+    if (!is_unsigned && isel_sdiv_may_overflow(bits, &lhs0, &rhs0))
+        divisor = isel_emit_safe_sdiv64_operands(ctx, rax, rdx, lhs, divisor);
+    else
+    {
+        // نقل المقسوم إلى RAX
+        isel_emit_comment(ctx, MACH_MOV, rax, lhs, mach_op_none(),
+                          is_mod ? "// باقي: تحضير المقسوم في RAX"
+                                 : "// قسمة: تحضير المقسوم في RAX");
     }
 
     if (is_unsigned)

@@ -22,17 +22,17 @@ SPEC.loader.exec_module(MATRIX)
 
 EXPECTED_TARGETS = {
     "x86_64-linux": {
-        "summary": {"emitted": 112, "unsupported": 0, "error": 0},
+        "summary": {"emitted": 114, "unsupported": 0, "error": 0},
         "blockers": {},
         "emitted_sources_sha256": (
-            "12b90c065afaa7c140057c61ecab6978c344e613c2b755ea2609c85fd9bdedf4"
+            "eb0a7177f724545862002c41f28f0efc1961437c033753d38b1ecb5c7a1e2f15"
         ),
     },
     "x86_64-windows": {
-        "summary": {"emitted": 112, "unsupported": 0, "error": 0},
+        "summary": {"emitted": 114, "unsupported": 0, "error": 0},
         "blockers": {},
         "emitted_sources_sha256": (
-            "12b90c065afaa7c140057c61ecab6978c344e613c2b755ea2609c85fd9bdedf4"
+            "eb0a7177f724545862002c41f28f0efc1961437c033753d38b1ecb5c7a1e2f15"
         ),
     },
 }
@@ -69,8 +69,8 @@ class NazmShadowCorpusTests(unittest.TestCase):
             target = self.matrix["targets"][target_name]
             expected = EXPECTED_TARGETS[target_name]
             rows = target["sources"]
-            self.assertEqual(target["source_count"], 112)
-            self.assertEqual(len(rows), 112)
+            self.assertEqual(target["source_count"], 114)
+            self.assertEqual(len(rows), 114)
             self.assertEqual(
                 [row["source"] for row in rows], inventory_target["sources"]
             )

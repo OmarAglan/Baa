@@ -16,6 +16,7 @@
         "tests/integration/backend/backend_cast_pointer_diff_test.baa",
         "tests/integration/backend/backend_const_pointer_rules_test.baa",
         "tests/integration/backend/backend_custom_startup_test.baa",
+        "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
         "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
         "tests/integration/backend/backend_dynamic_memory_test.baa",
         "tests/integration/backend/backend_enum_struct_test.baa",
@@ -77,6 +78,7 @@
         "tests/integration/backend/backend_scan_arabic_test.baa",
         "tests/integration/backend/backend_scope_test.baa",
         "tests/integration/backend/backend_sha256_file_v066_test.baa",
+        "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
         "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",
         "tests/integration/backend/backend_stackargs_test.baa",
         "tests/integration/backend/backend_static_storage_test.baa",
@@ -124,11 +126,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 449,
+          "count": 455,
           "samples": [
-            "examples/error_handling_demo.باء:581",
-            "examples/error_handling_demo.باء:584",
-            "examples/error_handling_demo.باء:587"
+            "examples/error_handling_demo.باء:590",
+            "examples/error_handling_demo.باء:593",
+            "examples/error_handling_demo.باء:596"
           ]
         },
         {
@@ -137,11 +139,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2243,
+          "count": 2287,
           "samples": [
-            "examples/error_handling_demo.باء:155",
-            "examples/error_handling_demo.باء:267",
-            "examples/error_handling_demo.باء:269"
+            "examples/error_handling_demo.باء:164",
+            "examples/error_handling_demo.باء:276",
+            "examples/error_handling_demo.باء:278"
           ]
         },
         {
@@ -150,10 +152,10 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 391,
+          "count": 401,
           "samples": [
-            "examples/error_handling_demo.باء:181",
-            "examples/error_handling_demo.باء:601",
+            "examples/error_handling_demo.باء:190",
+            "examples/error_handling_demo.باء:610",
             "examples/file_copy_small.باء:64"
           ]
         },
@@ -163,7 +165,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 195,
+          "count": 197,
           "samples": [
             "examples/file_copy_small.باء:509",
             "tests/integration/backend/backend_custom_startup_test.baa:163",
@@ -176,11 +178,11 @@
             "register",
             "register"
           ],
-          "count": 2546,
+          "count": 2620,
           "samples": [
-            "examples/error_handling_demo.باء:224",
-            "examples/error_handling_demo.باء:226",
-            "examples/error_handling_demo.باء:228"
+            "examples/error_handling_demo.باء:53",
+            "examples/error_handling_demo.باء:54",
+            "examples/error_handling_demo.باء:233"
           ]
         },
         {
@@ -228,11 +230,11 @@
             "register",
             "register"
           ],
-          "count": 491,
+          "count": 509,
           "samples": [
-            "examples/error_handling_demo.باء:291",
-            "examples/error_handling_demo.باء:350",
-            "examples/error_handling_demo.باء:352"
+            "examples/error_handling_demo.باء:300",
+            "examples/error_handling_demo.باء:359",
+            "examples/error_handling_demo.باء:361"
           ]
         },
         {
@@ -241,11 +243,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 305,
+          "count": 315,
           "samples": [
-            "examples/error_handling_demo.باء:192",
-            "examples/error_handling_demo.باء:332",
-            "examples/error_handling_demo.باء:401"
+            "examples/error_handling_demo.باء:201",
+            "examples/error_handling_demo.باء:341",
+            "examples/error_handling_demo.باء:410"
           ]
         },
         {
@@ -254,11 +256,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 619,
+          "count": 643,
           "samples": [
-            "examples/error_handling_demo.باء:194",
-            "examples/error_handling_demo.باء:196",
-            "examples/error_handling_demo.باء:198"
+            "examples/error_handling_demo.باء:203",
+            "examples/error_handling_demo.باء:205",
+            "examples/error_handling_demo.باء:207"
           ]
         },
         {
@@ -291,11 +293,11 @@
           "operands": [
             "symbol"
           ],
-          "count": 1582,
+          "count": 1613,
           "samples": [
-            "examples/error_handling_demo.باء:81",
-            "examples/error_handling_demo.باء:91",
-            "examples/error_handling_demo.باء:95"
+            "examples/error_handling_demo.باء:90",
+            "examples/error_handling_demo.باء:100",
+            "examples/error_handling_demo.باء:104"
           ]
         },
         {
@@ -316,9 +318,9 @@
             "immediate-integer",
             "register"
           ],
-          "count": 51,
+          "count": 53,
           "samples": [
-            "examples/error_handling_demo.باء:183",
+            "examples/error_handling_demo.باء:192",
             "examples/file_copy_small.باء:429",
             "examples/math_and_format.باء:130"
           ]
@@ -342,7 +344,7 @@
             "immediate-integer",
             "register"
           ],
-          "count": 121,
+          "count": 123,
           "samples": [
             "examples/file_copy_small.باء:426",
             "examples/file_copy_small.باء:443",
@@ -355,9 +357,11 @@
             "register",
             "register"
           ],
-          "count": 1,
+          "count": 3,
           "samples": [
-            "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:661"
+            "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:661",
+            "tests/integration/backend/backend_signed_div_overflow_v073_test.baa:366",
+            "tests/integration/backend/backend_signed_div_overflow_v073_test.baa:414"
           ]
         },
         {
@@ -366,11 +370,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 554,
+          "count": 570,
           "samples": [
-            "examples/error_handling_demo.باء:346",
-            "examples/error_handling_demo.باء:424",
-            "examples/error_handling_demo.باء:427"
+            "examples/error_handling_demo.باء:355",
+            "examples/error_handling_demo.باء:433",
+            "examples/error_handling_demo.باء:436"
           ]
         },
         {
@@ -379,11 +383,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2104,
+          "count": 2157,
           "samples": [
             "examples/error_handling_demo.باء:20",
             "examples/error_handling_demo.باء:34",
-            "examples/error_handling_demo.باء:83"
+            "examples/error_handling_demo.باء:50"
           ]
         },
         {
@@ -405,7 +409,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 91,
+          "count": 98,
           "samples": [
             "tests/integration/backend/backend_custom_startup_test.baa:334",
             "tests/integration/backend/backend_custom_startup_test.baa:772",
@@ -418,7 +422,7 @@
             "register",
             "register"
           ],
-          "count": 41,
+          "count": 42,
           "samples": [
             "tests/integration/backend/backend_cast_pointer_diff_test.baa:47",
             "tests/integration/backend/backend_dynamic_memory_test.baa:342",
@@ -428,11 +432,11 @@
         {
           "mnemonic": "cqo",
           "operands": [],
-          "count": 2443,
+          "count": 2475,
           "samples": [
-            "examples/error_handling_demo.باء:50",
-            "examples/error_handling_demo.باء:532",
-            "examples/error_handling_demo.باء:537"
+            "examples/error_handling_demo.باء:59",
+            "examples/error_handling_demo.باء:541",
+            "examples/error_handling_demo.باء:546"
           ]
         },
         {
@@ -488,11 +492,11 @@
           "operands": [
             "register"
           ],
-          "count": 2443,
+          "count": 2475,
           "samples": [
-            "examples/error_handling_demo.باء:51",
-            "examples/error_handling_demo.باء:533",
-            "examples/error_handling_demo.باء:538"
+            "examples/error_handling_demo.باء:60",
+            "examples/error_handling_demo.باء:542",
+            "examples/error_handling_demo.باء:547"
           ]
         },
         {
@@ -501,10 +505,10 @@
             "immediate-integer",
             "register"
           ],
-          "count": 309,
+          "count": 333,
           "samples": [
-            "examples/error_handling_demo.باء:157",
-            "examples/error_handling_demo.باء:220",
+            "examples/error_handling_demo.باء:166",
+            "examples/error_handling_demo.باء:229",
             "examples/file_copy_small.باء:501"
           ]
         },
@@ -514,7 +518,7 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 282,
+          "count": 298,
           "samples": [
             "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:496",
             "tests/integration/backend/backend_custom_startup_test.baa:199",
@@ -527,11 +531,11 @@
             "register",
             "register"
           ],
-          "count": 292,
+          "count": 307,
           "samples": [
+            "examples/error_handling_demo.باء:56",
             "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:526",
-            "tests/integration/backend/backend_custom_startup_test.baa:203",
-            "tests/integration/backend/backend_custom_startup_test.baa:205"
+            "tests/integration/backend/backend_custom_startup_test.baa:203"
           ]
         },
         {
@@ -539,11 +543,11 @@
           "operands": [
             "local-symbol"
           ],
-          "count": 3413,
+          "count": 3483,
           "samples": [
             "examples/error_handling_demo.باء:25",
             "examples/error_handling_demo.باء:39",
-            "examples/error_handling_demo.باء:88"
+            "examples/error_handling_demo.باء:97"
           ]
         },
         {
@@ -551,11 +555,11 @@
           "operands": [
             "local-symbol"
           ],
-          "count": 1559,
+          "count": 1605,
           "samples": [
             "examples/error_handling_demo.باء:24",
             "examples/error_handling_demo.باء:38",
-            "examples/error_handling_demo.باء:87"
+            "examples/error_handling_demo.باء:96"
           ]
         },
         {
@@ -564,11 +568,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 451,
+          "count": 453,
           "samples": [
-            "examples/error_handling_demo.باء:72",
-            "examples/error_handling_demo.باء:99",
-            "examples/error_handling_demo.باء:527"
+            "examples/error_handling_demo.باء:81",
+            "examples/error_handling_demo.باء:108",
+            "examples/error_handling_demo.باء:536"
           ]
         },
         {
@@ -577,21 +581,21 @@
             "memory-rip-relative",
             "register"
           ],
-          "count": 960,
+          "count": 966,
           "samples": [
-            "examples/error_handling_demo.باء:113",
-            "examples/error_handling_demo.باء:118",
-            "examples/error_handling_demo.باء:123"
+            "examples/error_handling_demo.باء:122",
+            "examples/error_handling_demo.باء:127",
+            "examples/error_handling_demo.باء:132"
           ]
         },
         {
           "mnemonic": "leave",
           "operands": [],
-          "count": 575,
+          "count": 611,
           "samples": [
             "examples/error_handling_demo.باء:31",
             "examples/error_handling_demo.باء:45",
-            "examples/error_handling_demo.باء:58"
+            "examples/error_handling_demo.باء:67"
           ]
         },
         {
@@ -600,11 +604,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 886,
+          "count": 905,
           "samples": [
-            "examples/error_handling_demo.باء:262",
-            "examples/error_handling_demo.باء:301",
-            "examples/error_handling_demo.باء:368"
+            "examples/error_handling_demo.باء:271",
+            "examples/error_handling_demo.باء:310",
+            "examples/error_handling_demo.باء:377"
           ]
         },
         {
@@ -613,10 +617,10 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 542,
+          "count": 546,
           "samples": [
-            "examples/error_handling_demo.باء:599",
-            "examples/error_handling_demo.باء:602",
+            "examples/error_handling_demo.باء:608",
+            "examples/error_handling_demo.باء:611",
             "examples/file_copy_small.باء:128"
           ]
         },
@@ -639,11 +643,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 672,
+          "count": 690,
           "samples": [
-            "examples/error_handling_demo.باء:182",
-            "examples/error_handling_demo.باء:278",
-            "examples/error_handling_demo.باء:325"
+            "examples/error_handling_demo.باء:191",
+            "examples/error_handling_demo.باء:287",
+            "examples/error_handling_demo.باء:334"
           ]
         },
         {
@@ -652,11 +656,11 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 731,
+          "count": 739,
           "samples": [
-            "examples/error_handling_demo.باء:589",
-            "examples/error_handling_demo.باء:591",
-            "examples/error_handling_demo.باء:594"
+            "examples/error_handling_demo.باء:598",
+            "examples/error_handling_demo.باء:600",
+            "examples/error_handling_demo.باء:603"
           ]
         },
         {
@@ -665,11 +669,11 @@
             "register",
             "register"
           ],
-          "count": 1126,
+          "count": 1160,
           "samples": [
-            "examples/error_handling_demo.باء:290",
-            "examples/error_handling_demo.باء:349",
-            "examples/error_handling_demo.باء:351"
+            "examples/error_handling_demo.باء:299",
+            "examples/error_handling_demo.باء:358",
+            "examples/error_handling_demo.باء:360"
           ]
         },
         {
@@ -680,7 +684,7 @@
           ],
           "count": 4,
           "samples": [
-            "examples/error_handling_demo.باء:93",
+            "examples/error_handling_demo.باء:102",
             "tests/integration/backend/backend_error_handling_v043_test.baa:297",
             "tests/integration/backend/backend_struct_sized_fields_v073_test.baa:383"
           ]
@@ -693,8 +697,8 @@
           ],
           "count": 68,
           "samples": [
-            "examples/error_handling_demo.باء:138",
-            "examples/error_handling_demo.باء:659",
+            "examples/error_handling_demo.باء:147",
+            "examples/error_handling_demo.باء:668",
             "examples/math_and_format.باء:23"
           ]
         },
@@ -706,7 +710,7 @@
           ],
           "count": 5,
           "samples": [
-            "examples/error_handling_demo.باء:97",
+            "examples/error_handling_demo.باء:106",
             "examples/file_copy_small.باء:889",
             "tests/integration/backend/backend_error_handling_v043_test.baa:301"
           ]
@@ -741,11 +745,11 @@
             "register",
             "register"
           ],
-          "count": 233,
+          "count": 247,
           "samples": [
-            "examples/error_handling_demo.باء:101",
-            "examples/error_handling_demo.باء:102",
-            "examples/error_handling_demo.باء:117"
+            "examples/error_handling_demo.باء:110",
+            "examples/error_handling_demo.باء:111",
+            "examples/error_handling_demo.باء:126"
           ]
         },
         {
@@ -754,11 +758,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 975,
+          "count": 1001,
           "samples": [
-            "examples/error_handling_demo.باء:75",
-            "examples/error_handling_demo.باء:164",
-            "examples/error_handling_demo.باء:165"
+            "examples/error_handling_demo.باء:84",
+            "examples/error_handling_demo.باء:173",
+            "examples/error_handling_demo.باء:174"
           ]
         },
         {
@@ -779,11 +783,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2990,
+          "count": 3055,
           "samples": [
             "examples/error_handling_demo.باء:27",
             "examples/error_handling_demo.باء:41",
-            "examples/error_handling_demo.باء:54"
+            "examples/error_handling_demo.باء:63"
           ]
         },
         {
@@ -792,11 +796,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 9444,
+          "count": 9688,
           "samples": [
-            "examples/error_handling_demo.باء:74",
-            "examples/error_handling_demo.باء:76",
-            "examples/error_handling_demo.باء:168"
+            "examples/error_handling_demo.باء:83",
+            "examples/error_handling_demo.باء:85",
+            "examples/error_handling_demo.باء:177"
           ]
         },
         {
@@ -818,11 +822,11 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 4787,
+          "count": 4930,
           "samples": [
-            "examples/error_handling_demo.باء:53",
-            "examples/error_handling_demo.باء:73",
-            "examples/error_handling_demo.باء:100"
+            "examples/error_handling_demo.باء:62",
+            "examples/error_handling_demo.باء:82",
+            "examples/error_handling_demo.باء:109"
           ]
         },
         {
@@ -844,7 +848,7 @@
             "register",
             "register"
           ],
-          "count": 13099,
+          "count": 13325,
           "samples": [
             "examples/error_handling_demo.باء:16",
             "examples/error_handling_demo.باء:17",
@@ -857,7 +861,7 @@
             "register",
             "register"
           ],
-          "count": 14,
+          "count": 21,
           "samples": [
             "tests/integration/backend/backend_file_io_test.baa:1585",
             "tests/integration/backend/backend_file_io_test.baa:1598",
@@ -870,11 +874,11 @@
             "register",
             "register"
           ],
-          "count": 854,
+          "count": 862,
           "samples": [
-            "examples/error_handling_demo.باء:213",
-            "examples/error_handling_demo.باء:214",
-            "examples/error_handling_demo.باء:215"
+            "examples/error_handling_demo.باء:222",
+            "examples/error_handling_demo.باء:223",
+            "examples/error_handling_demo.باء:224"
           ]
         },
         {
@@ -896,9 +900,9 @@
             "register",
             "register"
           ],
-          "count": 65,
+          "count": 73,
           "samples": [
-            "examples/error_handling_demo.باء:98",
+            "examples/error_handling_demo.باء:107",
             "examples/file_copy_small.باء:471",
             "examples/file_copy_small.باء:558"
           ]
@@ -955,9 +959,9 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 58,
+          "count": 60,
           "samples": [
-            "examples/error_handling_demo.باء:422",
+            "examples/error_handling_demo.باء:431",
             "examples/math_and_format.باء:369",
             "examples/math_and_format.باء:747"
           ]
@@ -968,11 +972,11 @@
             "register",
             "register"
           ],
-          "count": 3190,
+          "count": 3285,
           "samples": [
             "examples/error_handling_demo.باء:22",
             "examples/error_handling_demo.باء:36",
-            "examples/error_handling_demo.باء:85"
+            "examples/error_handling_demo.باء:52"
           ]
         },
         {
@@ -981,7 +985,7 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 1946,
+          "count": 2108,
           "samples": [
             "examples/error_handling_demo.باء:28",
             "examples/error_handling_demo.باء:29",
@@ -994,7 +998,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 791,
+          "count": 833,
           "samples": [
             "examples/error_handling_demo.باء:13",
             "examples/error_handling_demo.باء:14",
@@ -1007,10 +1011,10 @@
             "register",
             "register"
           ],
-          "count": 296,
+          "count": 308,
           "samples": [
             "examples/error_handling_demo.باء:11",
-            "examples/error_handling_demo.باء:64",
+            "examples/error_handling_demo.باء:73",
             "examples/file_copy_small.باء:11"
           ]
         },
@@ -1077,11 +1081,11 @@
             "register",
             "register"
           ],
-          "count": 468,
+          "count": 488,
           "samples": [
-            "examples/error_handling_demo.باء:263",
-            "examples/error_handling_demo.باء:299",
-            "examples/error_handling_demo.باء:302"
+            "examples/error_handling_demo.باء:272",
+            "examples/error_handling_demo.باء:308",
+            "examples/error_handling_demo.باء:311"
           ]
         },
         {
@@ -1101,10 +1105,10 @@
           "operands": [
             "register"
           ],
-          "count": 296,
+          "count": 308,
           "samples": [
             "examples/error_handling_demo.باء:10",
-            "examples/error_handling_demo.باء:63",
+            "examples/error_handling_demo.باء:72",
             "examples/file_copy_small.باء:10"
           ]
         },
@@ -1119,11 +1123,11 @@
         {
           "mnemonic": "ret",
           "operands": [],
-          "count": 575,
+          "count": 611,
           "samples": [
             "examples/error_handling_demo.باء:32",
             "examples/error_handling_demo.باء:46",
-            "examples/error_handling_demo.باء:59"
+            "examples/error_handling_demo.باء:68"
           ]
         },
         {
@@ -1214,9 +1218,9 @@
           "operands": [
             "memory-base-displacement"
           ],
-          "count": 42,
+          "count": 44,
           "samples": [
-            "examples/error_handling_demo.باء:421",
+            "examples/error_handling_demo.باء:430",
             "examples/math_and_format.باء:368",
             "examples/math_and_format.باء:746"
           ]
@@ -1226,11 +1230,11 @@
           "operands": [
             "register"
           ],
-          "count": 2088,
+          "count": 2131,
           "samples": [
             "examples/error_handling_demo.باء:21",
             "examples/error_handling_demo.باء:35",
-            "examples/error_handling_demo.باء:84"
+            "examples/error_handling_demo.باء:51"
           ]
         },
         {
@@ -1250,11 +1254,11 @@
           "operands": [
             "register"
           ],
-          "count": 78,
+          "count": 80,
           "samples": [
             "examples/file_copy_small.باء:514",
             "tests/integration/backend/backend_custom_startup_test.baa:855",
-            "tests/integration/backend/backend_dynamic_memory_test.baa:343"
+            "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa:492"
           ]
         },
         {
@@ -1286,11 +1290,11 @@
           "operands": [
             "register"
           ],
-          "count": 548,
+          "count": 584,
           "samples": [
-            "examples/error_handling_demo.باء:174",
-            "examples/error_handling_demo.باء:288",
-            "examples/error_handling_demo.باء:344"
+            "examples/error_handling_demo.باء:183",
+            "examples/error_handling_demo.باء:297",
+            "examples/error_handling_demo.باء:353"
           ]
         },
         {
@@ -1336,11 +1340,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 1648,
+          "count": 1686,
           "samples": [
-            "examples/error_handling_demo.باء:218",
-            "examples/error_handling_demo.باء:222",
-            "examples/error_handling_demo.باء:258"
+            "examples/error_handling_demo.باء:227",
+            "examples/error_handling_demo.باء:231",
+            "examples/error_handling_demo.باء:267"
           ]
         },
         {
@@ -1375,7 +1379,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 3,
+          "count": 4,
           "samples": [
             "tests/integration/backend/backend_path_stdlib_v062_test.baa:8109",
             "tests/integration/backend/backend_path_stdlib_v062_test.baa:9218",
@@ -1388,11 +1392,11 @@
             "register",
             "register"
           ],
-          "count": 40,
+          "count": 69,
           "samples": [
-            "tests/integration/backend/backend_cast_pointer_diff_test.baa:25",
-            "tests/integration/backend/backend_custom_startup_test.baa:349",
-            "tests/integration/backend/backend_custom_startup_test.baa:787"
+            "examples/error_handling_demo.باء:57",
+            "examples/error_handling_demo.باء:58",
+            "tests/integration/backend/backend_cast_pointer_diff_test.baa:25"
           ]
         },
         {
@@ -1412,10 +1416,10 @@
             "immediate-integer",
             "register"
           ],
-          "count": 223,
+          "count": 235,
           "samples": [
             "examples/error_handling_demo.باء:12",
-            "examples/error_handling_demo.باء:65",
+            "examples/error_handling_demo.باء:74",
             "examples/file_copy_small.باء:12"
           ]
         },
@@ -1438,11 +1442,11 @@
             "register",
             "register"
           ],
-          "count": 1511,
+          "count": 1557,
           "samples": [
             "examples/error_handling_demo.باء:23",
             "examples/error_handling_demo.باء:37",
-            "examples/error_handling_demo.باء:86"
+            "examples/error_handling_demo.باء:95"
           ]
         },
         {
@@ -1464,11 +1468,11 @@
             "register",
             "register"
           ],
-          "count": 1570,
+          "count": 1601,
           "samples": [
-            "examples/error_handling_demo.باء:80",
-            "examples/error_handling_demo.باء:90",
-            "examples/error_handling_demo.باء:94"
+            "examples/error_handling_demo.باء:89",
+            "examples/error_handling_demo.باء:99",
+            "examples/error_handling_demo.باء:103"
           ]
         },
         {
@@ -1490,7 +1494,7 @@
           "operands": [
             "string"
           ],
-          "count": 560,
+          "count": 570,
           "samples": [
             "examples/error_handling_demo.باء:2",
             "examples/error_handling_demo.باء:3",
@@ -1522,10 +1526,10 @@
           "operands": [
             "symbol"
           ],
-          "count": 351,
+          "count": 363,
           "samples": [
             "examples/error_handling_demo.باء:8",
-            "examples/error_handling_demo.باء:61",
+            "examples/error_handling_demo.باء:70",
             "examples/file_copy_small.باء:8"
           ]
         },
@@ -1568,7 +1572,7 @@
           "operands": [
             "integer"
           ],
-          "count": 327,
+          "count": 329,
           "samples": [
             "examples/file_copy_small.باء:989",
             "examples/file_copy_small.باء:1002",
@@ -1580,7 +1584,7 @@
           "operands": [
             "integer"
           ],
-          "count": 4881,
+          "count": 4891,
           "samples": [
             "examples/file_copy_small.باء:991",
             "examples/file_copy_small.باء:992",
@@ -1606,9 +1610,9 @@
             "string",
             "expression"
           ],
-          "count": 115,
+          "count": 117,
           "samples": [
-            "examples/error_handling_demo.باء:684",
+            "examples/error_handling_demo.باء:693",
             "examples/file_copy_small.باء:1015",
             "examples/hello_world.باء:157"
           ]
@@ -1618,17 +1622,17 @@
           "operands": [
             "symbol"
           ],
-          "count": 241,
+          "count": 247,
           "samples": [
             "examples/error_handling_demo.باء:1",
-            "examples/error_handling_demo.باء:674",
+            "examples/error_handling_demo.باء:683",
             "examples/file_copy_small.باء:1"
           ]
         },
         {
           "directive": ".text",
           "operands": [],
-          "count": 115,
+          "count": 117,
           "samples": [
             "examples/error_handling_demo.باء:6",
             "examples/file_copy_small.باء:6",
@@ -1654,31 +1658,31 @@
         },
         {
           "name": ".note.GNU-stack",
-          "count": 115
+          "count": 117
         },
         {
           "name": ".rodata",
-          "count": 241
+          "count": 247
         },
         {
           "name": ".text",
-          "count": 115
+          "count": 117
         }
       ],
       "symbols": {
-        "defined": 699,
-        "global-declaration": 351,
-        "local": 4539,
+        "defined": 717,
+        "global-declaration": 363,
+        "local": 4651,
         "local-declaration": 12
       },
       "registers": [
         {
           "name": "%al",
-          "count": 154
+          "count": 158
         },
         {
           "name": "%bl",
-          "count": 2244
+          "count": 2334
         },
         {
           "name": "%bx",
@@ -1690,15 +1694,19 @@
         },
         {
           "name": "%dil",
-          "count": 120
+          "count": 122
+        },
+        {
+          "name": "%dl",
+          "count": 22
         },
         {
           "name": "%eax",
-          "count": 3343
+          "count": 3411
         },
         {
           "name": "%ebx",
-          "count": 74
+          "count": 76
         },
         {
           "name": "%ecx",
@@ -1706,23 +1714,31 @@
         },
         {
           "name": "%edi",
-          "count": 45
+          "count": 47
+        },
+        {
+          "name": "%edx",
+          "count": 2
+        },
+        {
+          "name": "%esi",
+          "count": 2
         },
         {
           "name": "%r10",
-          "count": 20342
+          "count": 20720
         },
         {
           "name": "%r10b",
-          "count": 6036
+          "count": 6193
         },
         {
           "name": "%r10d",
-          "count": 379
+          "count": 398
         },
         {
           "name": "%r11",
-          "count": 3866
+          "count": 3912
         },
         {
           "name": "%r11b",
@@ -1730,55 +1746,55 @@
         },
         {
           "name": "%r12",
-          "count": 10471
+          "count": 10760
         },
         {
           "name": "%r12b",
-          "count": 2296
+          "count": 2347
         },
         {
           "name": "%r12d",
-          "count": 23
+          "count": 28
         },
         {
           "name": "%r13",
-          "count": 7573
+          "count": 7714
         },
         {
           "name": "%r13b",
-          "count": 1669
+          "count": 1701
         },
         {
           "name": "%r13d",
-          "count": 7
+          "count": 11
         },
         {
           "name": "%r14",
-          "count": 5562
+          "count": 5682
         },
         {
           "name": "%r14b",
-          "count": 1258
+          "count": 1289
         },
         {
           "name": "%r14d",
-          "count": 4
+          "count": 7
         },
         {
           "name": "%r15",
-          "count": 4157
+          "count": 4223
         },
         {
           "name": "%r15b",
-          "count": 1247
+          "count": 1271
         },
         {
           "name": "%r15d",
-          "count": 6
+          "count": 10
         },
         {
           "name": "%r8",
-          "count": 12
+          "count": 18
         },
         {
           "name": "%r8d",
@@ -1786,7 +1802,7 @@
         },
         {
           "name": "%r9",
-          "count": 12
+          "count": 18
         },
         {
           "name": "%r9d",
@@ -1794,39 +1810,43 @@
         },
         {
           "name": "%rax",
-          "count": 8653
+          "count": 8910
         },
         {
           "name": "%rbp",
-          "count": 19467
+          "count": 20166
         },
         {
           "name": "%rbx",
-          "count": 10855
+          "count": 11206
         },
         {
           "name": "%rcx",
-          "count": 22
+          "count": 28
         },
         {
           "name": "%rdi",
-          "count": 1355
+          "count": 1394
         },
         {
           "name": "%rdx",
-          "count": 1431
+          "count": 1518
         },
         {
           "name": "%rip",
-          "count": 1080
+          "count": 1086
         },
         {
           "name": "%rsi",
-          "count": 780
+          "count": 811
         },
         {
           "name": "%rsp",
-          "count": 559
+          "count": 583
+        },
+        {
+          "name": "%sil",
+          "count": 2
         },
         {
           "name": "%xmm0",
@@ -1848,11 +1868,11 @@
         },
         {
           "form": "instruction:call:symbol",
-          "count": 1582
+          "count": 1613
         },
         {
           "form": "instruction:leaq:memory-rip-relative,register",
-          "count": 960
+          "count": 966
         },
         {
           "form": "instruction:movl:memory-rip-relative,register",
@@ -1884,6 +1904,7 @@
         "tests/integration/backend/backend_cast_pointer_diff_test.baa",
         "tests/integration/backend/backend_const_pointer_rules_test.baa",
         "tests/integration/backend/backend_custom_startup_test.baa",
+        "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
         "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
         "tests/integration/backend/backend_dynamic_memory_test.baa",
         "tests/integration/backend/backend_enum_struct_test.baa",
@@ -1945,6 +1966,7 @@
         "tests/integration/backend/backend_scan_arabic_test.baa",
         "tests/integration/backend/backend_scope_test.baa",
         "tests/integration/backend/backend_sha256_file_v066_test.baa",
+        "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
         "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",
         "tests/integration/backend/backend_stackargs_test.baa",
         "tests/integration/backend/backend_static_storage_test.baa",
@@ -2201,7 +2223,7 @@
           ]
         }
       ],
-      "compiled_source_count": 112,
+      "compiled_source_count": 114,
       "compile_failures": []
     },
     "x86_64-windows": {
@@ -2218,6 +2240,7 @@
         "tests/integration/backend/backend_cast_pointer_diff_test.baa",
         "tests/integration/backend/backend_const_pointer_rules_test.baa",
         "tests/integration/backend/backend_custom_startup_test.baa",
+        "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
         "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
         "tests/integration/backend/backend_dynamic_memory_test.baa",
         "tests/integration/backend/backend_enum_struct_test.baa",
@@ -2279,6 +2302,7 @@
         "tests/integration/backend/backend_scan_arabic_test.baa",
         "tests/integration/backend/backend_scope_test.baa",
         "tests/integration/backend/backend_sha256_file_v066_test.baa",
+        "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
         "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",
         "tests/integration/backend/backend_stackargs_test.baa",
         "tests/integration/backend/backend_static_storage_test.baa",
@@ -2326,10 +2350,10 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 310,
+          "count": 314,
           "samples": [
-            "examples/error_handling_demo.باء:606",
-            "examples/error_handling_demo.باء:609",
+            "examples/error_handling_demo.باء:615",
+            "examples/error_handling_demo.باء:618",
             "examples/file_copy_small.باء:122"
           ]
         },
@@ -2339,11 +2363,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 3960,
+          "count": 4037,
           "samples": [
-            "examples/error_handling_demo.باء:87",
-            "examples/error_handling_demo.باء:98",
-            "examples/error_handling_demo.باء:103"
+            "examples/error_handling_demo.باء:96",
+            "examples/error_handling_demo.باء:107",
+            "examples/error_handling_demo.باء:112"
           ]
         },
         {
@@ -2352,10 +2376,10 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 387,
+          "count": 397,
           "samples": [
-            "examples/error_handling_demo.باء:205",
-            "examples/error_handling_demo.باء:622",
+            "examples/error_handling_demo.باء:214",
+            "examples/error_handling_demo.باء:631",
             "examples/file_copy_small.باء:66"
           ]
         },
@@ -2365,7 +2389,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 186,
+          "count": 188,
           "samples": [
             "tests/integration/backend/backend_custom_startup_test.baa:169",
             "tests/integration/backend/backend_custom_startup_test.baa:217",
@@ -2378,11 +2402,11 @@
             "register",
             "register"
           ],
-          "count": 2559,
+          "count": 2633,
           "samples": [
-            "examples/error_handling_demo.باء:248",
-            "examples/error_handling_demo.باء:250",
-            "examples/error_handling_demo.باء:252"
+            "examples/error_handling_demo.باء:53",
+            "examples/error_handling_demo.باء:54",
+            "examples/error_handling_demo.باء:257"
           ]
         },
         {
@@ -2415,11 +2439,11 @@
             "register",
             "register"
           ],
-          "count": 516,
+          "count": 534,
           "samples": [
-            "examples/error_handling_demo.باء:315",
-            "examples/error_handling_demo.باء:374",
-            "examples/error_handling_demo.باء:376"
+            "examples/error_handling_demo.باء:324",
+            "examples/error_handling_demo.باء:383",
+            "examples/error_handling_demo.باء:385"
           ]
         },
         {
@@ -2428,11 +2452,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 214,
+          "count": 220,
           "samples": [
-            "examples/error_handling_demo.باء:216",
-            "examples/error_handling_demo.باء:428",
-            "examples/error_handling_demo.باء:431"
+            "examples/error_handling_demo.باء:225",
+            "examples/error_handling_demo.باء:437",
+            "examples/error_handling_demo.باء:440"
           ]
         },
         {
@@ -2441,11 +2465,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 713,
+          "count": 741,
           "samples": [
-            "examples/error_handling_demo.باء:218",
-            "examples/error_handling_demo.باء:220",
-            "examples/error_handling_demo.باء:222"
+            "examples/error_handling_demo.باء:227",
+            "examples/error_handling_demo.باء:229",
+            "examples/error_handling_demo.باء:231"
           ]
         },
         {
@@ -2478,11 +2502,11 @@
           "operands": [
             "symbol"
           ],
-          "count": 1582,
+          "count": 1613,
           "samples": [
-            "examples/error_handling_demo.باء:86",
-            "examples/error_handling_demo.باء:97",
-            "examples/error_handling_demo.باء:102"
+            "examples/error_handling_demo.باء:95",
+            "examples/error_handling_demo.باء:106",
+            "examples/error_handling_demo.باء:111"
           ]
         },
         {
@@ -2503,9 +2527,9 @@
             "immediate-integer",
             "register"
           ],
-          "count": 51,
+          "count": 53,
           "samples": [
-            "examples/error_handling_demo.باء:207",
+            "examples/error_handling_demo.باء:216",
             "examples/file_copy_small.باء:457",
             "examples/math_and_format.باء:164"
           ]
@@ -2529,7 +2553,7 @@
             "immediate-integer",
             "register"
           ],
-          "count": 121,
+          "count": 123,
           "samples": [
             "examples/file_copy_small.باء:454",
             "examples/file_copy_small.باء:473",
@@ -2542,9 +2566,11 @@
             "register",
             "register"
           ],
-          "count": 1,
+          "count": 3,
           "samples": [
-            "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:706"
+            "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:706",
+            "tests/integration/backend/backend_signed_div_overflow_v073_test.baa:390",
+            "tests/integration/backend/backend_signed_div_overflow_v073_test.baa:448"
           ]
         },
         {
@@ -2553,10 +2579,10 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 423,
+          "count": 435,
           "samples": [
-            "examples/error_handling_demo.باء:450",
-            "examples/error_handling_demo.باء:453",
+            "examples/error_handling_demo.باء:459",
+            "examples/error_handling_demo.باء:462",
             "examples/file_copy_small.باء:37"
           ]
         },
@@ -2566,11 +2592,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2235,
+          "count": 2292,
           "samples": [
             "examples/error_handling_demo.باء:20",
             "examples/error_handling_demo.باء:34",
-            "examples/error_handling_demo.باء:89"
+            "examples/error_handling_demo.باء:50"
           ]
         },
         {
@@ -2592,7 +2618,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 84,
+          "count": 86,
           "samples": [
             "tests/integration/backend/backend_custom_startup_test.baa:340",
             "tests/integration/backend/backend_custom_startup_test.baa:780",
@@ -2605,7 +2631,7 @@
             "register",
             "register"
           ],
-          "count": 43,
+          "count": 49,
           "samples": [
             "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:588",
             "tests/integration/backend/backend_cast_pointer_diff_test.baa:47",
@@ -2615,11 +2641,11 @@
         {
           "mnemonic": "cqo",
           "operands": [],
-          "count": 2443,
+          "count": 2475,
           "samples": [
-            "examples/error_handling_demo.باء:50",
-            "examples/error_handling_demo.باء:555",
-            "examples/error_handling_demo.باء:560"
+            "examples/error_handling_demo.باء:59",
+            "examples/error_handling_demo.باء:564",
+            "examples/error_handling_demo.باء:569"
           ]
         },
         {
@@ -2675,11 +2701,11 @@
           "operands": [
             "register"
           ],
-          "count": 2443,
+          "count": 2475,
           "samples": [
-            "examples/error_handling_demo.باء:51",
-            "examples/error_handling_demo.باء:556",
-            "examples/error_handling_demo.باء:561"
+            "examples/error_handling_demo.باء:60",
+            "examples/error_handling_demo.باء:565",
+            "examples/error_handling_demo.باء:570"
           ]
         },
         {
@@ -2688,10 +2714,10 @@
             "immediate-integer",
             "register"
           ],
-          "count": 309,
+          "count": 333,
           "samples": [
-            "examples/error_handling_demo.باء:179",
-            "examples/error_handling_demo.باء:244",
+            "examples/error_handling_demo.باء:188",
+            "examples/error_handling_demo.باء:253",
             "examples/file_copy_small.باء:537"
           ]
         },
@@ -2701,7 +2727,7 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 282,
+          "count": 296,
           "samples": [
             "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:523",
             "tests/integration/backend/backend_custom_startup_test.baa:205",
@@ -2714,11 +2740,11 @@
             "register",
             "register"
           ],
-          "count": 292,
+          "count": 309,
           "samples": [
+            "examples/error_handling_demo.باء:56",
             "tests/integration/backend/backend_byte_buffer_stdlib_v062_test.baa:556",
-            "tests/integration/backend/backend_custom_startup_test.baa:209",
-            "tests/integration/backend/backend_custom_startup_test.baa:211"
+            "tests/integration/backend/backend_custom_startup_test.baa:209"
           ]
         },
         {
@@ -2726,11 +2752,11 @@
           "operands": [
             "local-symbol"
           ],
-          "count": 3413,
+          "count": 3483,
           "samples": [
             "examples/error_handling_demo.باء:25",
             "examples/error_handling_demo.باء:39",
-            "examples/error_handling_demo.باء:94"
+            "examples/error_handling_demo.باء:103"
           ]
         },
         {
@@ -2738,11 +2764,11 @@
           "operands": [
             "local-symbol"
           ],
-          "count": 1559,
+          "count": 1605,
           "samples": [
             "examples/error_handling_demo.باء:24",
             "examples/error_handling_demo.باء:38",
-            "examples/error_handling_demo.باء:93"
+            "examples/error_handling_demo.باء:102"
           ]
         },
         {
@@ -2751,11 +2777,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 448,
+          "count": 450,
           "samples": [
-            "examples/error_handling_demo.باء:74",
-            "examples/error_handling_demo.باء:107",
-            "examples/error_handling_demo.باء:550"
+            "examples/error_handling_demo.باء:83",
+            "examples/error_handling_demo.باء:116",
+            "examples/error_handling_demo.باء:559"
           ]
         },
         {
@@ -2764,21 +2790,21 @@
             "memory-rip-relative",
             "register"
           ],
-          "count": 958,
+          "count": 964,
           "samples": [
-            "examples/error_handling_demo.باء:124",
-            "examples/error_handling_demo.باء:131",
-            "examples/error_handling_demo.باء:137"
+            "examples/error_handling_demo.باء:133",
+            "examples/error_handling_demo.باء:140",
+            "examples/error_handling_demo.باء:146"
           ]
         },
         {
           "mnemonic": "leave",
           "operands": [],
-          "count": 575,
+          "count": 611,
           "samples": [
             "examples/error_handling_demo.باء:31",
             "examples/error_handling_demo.باء:45",
-            "examples/error_handling_demo.باء:58"
+            "examples/error_handling_demo.باء:67"
           ]
         },
         {
@@ -2787,11 +2813,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 886,
+          "count": 905,
           "samples": [
-            "examples/error_handling_demo.باء:286",
-            "examples/error_handling_demo.باء:325",
-            "examples/error_handling_demo.باء:392"
+            "examples/error_handling_demo.باء:295",
+            "examples/error_handling_demo.باء:334",
+            "examples/error_handling_demo.باء:401"
           ]
         },
         {
@@ -2800,10 +2826,10 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 542,
+          "count": 546,
           "samples": [
-            "examples/error_handling_demo.باء:620",
-            "examples/error_handling_demo.باء:623",
+            "examples/error_handling_demo.باء:629",
+            "examples/error_handling_demo.باء:632",
             "examples/file_copy_small.باء:132"
           ]
         },
@@ -2826,11 +2852,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 490,
+          "count": 504,
           "samples": [
-            "examples/error_handling_demo.باء:206",
-            "examples/error_handling_demo.باء:302",
-            "examples/error_handling_demo.باء:349"
+            "examples/error_handling_demo.باء:215",
+            "examples/error_handling_demo.باء:311",
+            "examples/error_handling_demo.باء:358"
           ]
         },
         {
@@ -2839,11 +2865,11 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 710,
+          "count": 718,
           "samples": [
-            "examples/error_handling_demo.باء:611",
-            "examples/error_handling_demo.باء:613",
-            "examples/error_handling_demo.باء:615"
+            "examples/error_handling_demo.باء:620",
+            "examples/error_handling_demo.باء:622",
+            "examples/error_handling_demo.باء:624"
           ]
         },
         {
@@ -2852,11 +2878,11 @@
             "register",
             "register"
           ],
-          "count": 1328,
+          "count": 1366,
           "samples": [
-            "examples/error_handling_demo.باء:314",
-            "examples/error_handling_demo.باء:373",
-            "examples/error_handling_demo.باء:375"
+            "examples/error_handling_demo.باء:323",
+            "examples/error_handling_demo.باء:382",
+            "examples/error_handling_demo.باء:384"
           ]
         },
         {
@@ -2867,7 +2893,7 @@
           ],
           "count": 4,
           "samples": [
-            "examples/error_handling_demo.باء:100",
+            "examples/error_handling_demo.باء:109",
             "tests/integration/backend/backend_error_handling_v043_test.baa:319",
             "tests/integration/backend/backend_struct_sized_fields_v073_test.baa:391"
           ]
@@ -2880,8 +2906,8 @@
           ],
           "count": 44,
           "samples": [
-            "examples/error_handling_demo.باء:155",
-            "examples/error_handling_demo.باء:696",
+            "examples/error_handling_demo.باء:164",
+            "examples/error_handling_demo.باء:705",
             "tests/integration/backend/backend_file_io_noheader_test.baa:290"
           ]
         },
@@ -2893,7 +2919,7 @@
           ],
           "count": 4,
           "samples": [
-            "examples/error_handling_demo.باء:105",
+            "examples/error_handling_demo.باء:114",
             "tests/integration/backend/backend_error_handling_v043_test.baa:324",
             "tests/integration/backend/backend_struct_sized_fields_v073_test.baa:452"
           ]
@@ -2928,11 +2954,11 @@
             "register",
             "register"
           ],
-          "count": 234,
+          "count": 248,
           "samples": [
-            "examples/error_handling_demo.باء:109",
-            "examples/error_handling_demo.باء:111",
-            "examples/error_handling_demo.باء:129"
+            "examples/error_handling_demo.باء:118",
+            "examples/error_handling_demo.باء:120",
+            "examples/error_handling_demo.باء:138"
           ]
         },
         {
@@ -2941,11 +2967,11 @@
             "immediate-integer",
             "memory-base-displacement"
           ],
-          "count": 971,
+          "count": 997,
           "samples": [
-            "examples/error_handling_demo.باء:77",
-            "examples/error_handling_demo.باء:188",
-            "examples/error_handling_demo.باء:189"
+            "examples/error_handling_demo.باء:86",
+            "examples/error_handling_demo.باء:197",
+            "examples/error_handling_demo.باء:198"
           ]
         },
         {
@@ -2966,11 +2992,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2994,
+          "count": 3059,
           "samples": [
             "examples/error_handling_demo.باء:27",
             "examples/error_handling_demo.باء:41",
-            "examples/error_handling_demo.باء:54"
+            "examples/error_handling_demo.باء:63"
           ]
         },
         {
@@ -2979,11 +3005,11 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 8311,
+          "count": 8537,
           "samples": [
-            "examples/error_handling_demo.باء:76",
-            "examples/error_handling_demo.باء:78",
-            "examples/error_handling_demo.باء:192"
+            "examples/error_handling_demo.باء:85",
+            "examples/error_handling_demo.باء:87",
+            "examples/error_handling_demo.باء:201"
           ]
         },
         {
@@ -3005,11 +3031,11 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 6369,
+          "count": 6563,
           "samples": [
-            "examples/error_handling_demo.باء:53",
-            "examples/error_handling_demo.باء:75",
-            "examples/error_handling_demo.باء:83"
+            "examples/error_handling_demo.باء:62",
+            "examples/error_handling_demo.باء:84",
+            "examples/error_handling_demo.باء:92"
           ]
         },
         {
@@ -3031,7 +3057,7 @@
             "register",
             "register"
           ],
-          "count": 14546,
+          "count": 14790,
           "samples": [
             "examples/error_handling_demo.باء:16",
             "examples/error_handling_demo.باء:17",
@@ -3044,7 +3070,7 @@
             "register",
             "register"
           ],
-          "count": 14,
+          "count": 21,
           "samples": [
             "tests/integration/backend/backend_file_io_test.baa:1699",
             "tests/integration/backend/backend_file_io_test.baa:1715",
@@ -3057,11 +3083,11 @@
             "register",
             "register"
           ],
-          "count": 854,
+          "count": 862,
           "samples": [
-            "examples/error_handling_demo.باء:237",
-            "examples/error_handling_demo.باء:238",
-            "examples/error_handling_demo.باء:239"
+            "examples/error_handling_demo.باء:246",
+            "examples/error_handling_demo.باء:247",
+            "examples/error_handling_demo.باء:248"
           ]
         },
         {
@@ -3083,9 +3109,9 @@
             "register",
             "register"
           ],
-          "count": 65,
+          "count": 73,
           "samples": [
-            "examples/error_handling_demo.باء:106",
+            "examples/error_handling_demo.باء:115",
             "examples/file_copy_small.باء:507",
             "examples/file_copy_small.باء:596"
           ]
@@ -3155,11 +3181,11 @@
             "register",
             "register"
           ],
-          "count": 3225,
+          "count": 3322,
           "samples": [
             "examples/error_handling_demo.باء:22",
             "examples/error_handling_demo.باء:36",
-            "examples/error_handling_demo.باء:91"
+            "examples/error_handling_demo.باء:52"
           ]
         },
         {
@@ -3168,7 +3194,7 @@
             "memory-base-displacement",
             "register"
           ],
-          "count": 2551,
+          "count": 2773,
           "samples": [
             "examples/error_handling_demo.باء:28",
             "examples/error_handling_demo.باء:29",
@@ -3181,7 +3207,7 @@
             "register",
             "memory-base-displacement"
           ],
-          "count": 1126,
+          "count": 1180,
           "samples": [
             "examples/error_handling_demo.باء:13",
             "examples/error_handling_demo.باء:14",
@@ -3194,10 +3220,10 @@
             "register",
             "register"
           ],
-          "count": 296,
+          "count": 308,
           "samples": [
             "examples/error_handling_demo.باء:11",
-            "examples/error_handling_demo.باء:64",
+            "examples/error_handling_demo.باء:73",
             "examples/file_copy_small.باء:11"
           ]
         },
@@ -3264,11 +3290,11 @@
             "register",
             "register"
           ],
-          "count": 468,
+          "count": 488,
           "samples": [
-            "examples/error_handling_demo.باء:287",
-            "examples/error_handling_demo.باء:323",
-            "examples/error_handling_demo.باء:326"
+            "examples/error_handling_demo.باء:296",
+            "examples/error_handling_demo.باء:332",
+            "examples/error_handling_demo.باء:335"
           ]
         },
         {
@@ -3276,10 +3302,10 @@
           "operands": [
             "register"
           ],
-          "count": 296,
+          "count": 308,
           "samples": [
             "examples/error_handling_demo.باء:10",
-            "examples/error_handling_demo.باء:63",
+            "examples/error_handling_demo.باء:72",
             "examples/file_copy_small.باء:10"
           ]
         },
@@ -3294,11 +3320,11 @@
         {
           "mnemonic": "ret",
           "operands": [],
-          "count": 575,
+          "count": 611,
           "samples": [
             "examples/error_handling_demo.باء:32",
             "examples/error_handling_demo.باء:46",
-            "examples/error_handling_demo.باء:59"
+            "examples/error_handling_demo.باء:68"
           ]
         },
         {
@@ -3401,11 +3427,11 @@
           "operands": [
             "register"
           ],
-          "count": 2123,
+          "count": 2168,
           "samples": [
             "examples/error_handling_demo.باء:21",
             "examples/error_handling_demo.باء:35",
-            "examples/error_handling_demo.باء:90"
+            "examples/error_handling_demo.باء:51"
           ]
         },
         {
@@ -3425,11 +3451,11 @@
           "operands": [
             "register"
           ],
-          "count": 78,
+          "count": 80,
           "samples": [
             "examples/file_copy_small.باء:550",
             "tests/integration/backend/backend_custom_startup_test.baa:871",
-            "tests/integration/backend/backend_dynamic_memory_test.baa:366"
+            "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa:535"
           ]
         },
         {
@@ -3461,11 +3487,11 @@
           "operands": [
             "register"
           ],
-          "count": 548,
+          "count": 584,
           "samples": [
-            "examples/error_handling_demo.باء:198",
-            "examples/error_handling_demo.باء:312",
-            "examples/error_handling_demo.باء:368"
+            "examples/error_handling_demo.باء:207",
+            "examples/error_handling_demo.باء:321",
+            "examples/error_handling_demo.باء:377"
           ]
         },
         {
@@ -3511,11 +3537,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 1648,
+          "count": 1686,
           "samples": [
-            "examples/error_handling_demo.باء:242",
-            "examples/error_handling_demo.باء:246",
-            "examples/error_handling_demo.باء:282"
+            "examples/error_handling_demo.باء:251",
+            "examples/error_handling_demo.باء:255",
+            "examples/error_handling_demo.باء:291"
           ]
         },
         {
@@ -3537,11 +3563,11 @@
             "immediate-integer",
             "register"
           ],
-          "count": 2876,
+          "count": 2907,
           "samples": [
-            "examples/error_handling_demo.باء:79",
-            "examples/error_handling_demo.باء:96",
-            "examples/error_handling_demo.باء:101"
+            "examples/error_handling_demo.باء:88",
+            "examples/error_handling_demo.باء:105",
+            "examples/error_handling_demo.باء:110"
           ]
         },
         {
@@ -3563,11 +3589,11 @@
             "register",
             "register"
           ],
-          "count": 40,
+          "count": 70,
           "samples": [
-            "tests/integration/backend/backend_cast_pointer_diff_test.baa:25",
-            "tests/integration/backend/backend_custom_startup_test.baa:355",
-            "tests/integration/backend/backend_custom_startup_test.baa:795"
+            "examples/error_handling_demo.باء:57",
+            "examples/error_handling_demo.باء:58",
+            "tests/integration/backend/backend_cast_pointer_diff_test.baa:25"
           ]
         },
         {
@@ -3587,10 +3613,10 @@
             "immediate-integer",
             "register"
           ],
-          "count": 424,
+          "count": 436,
           "samples": [
             "examples/error_handling_demo.باء:12",
-            "examples/error_handling_demo.باء:65",
+            "examples/error_handling_demo.باء:74",
             "examples/file_copy_small.باء:12"
           ]
         },
@@ -3613,11 +3639,11 @@
             "register",
             "register"
           ],
-          "count": 1512,
+          "count": 1558,
           "samples": [
             "examples/error_handling_demo.باء:23",
             "examples/error_handling_demo.باء:37",
-            "examples/error_handling_demo.باء:92"
+            "examples/error_handling_demo.باء:101"
           ]
         },
         {
@@ -3652,7 +3678,7 @@
           "operands": [
             "string"
           ],
-          "count": 560,
+          "count": 570,
           "samples": [
             "examples/error_handling_demo.باء:2",
             "examples/error_handling_demo.باء:3",
@@ -3684,10 +3710,10 @@
           "operands": [
             "symbol"
           ],
-          "count": 351,
+          "count": 363,
           "samples": [
             "examples/error_handling_demo.باء:8",
-            "examples/error_handling_demo.باء:61",
+            "examples/error_handling_demo.باء:70",
             "examples/file_copy_small.باء:8"
           ]
         },
@@ -3718,7 +3744,7 @@
           "operands": [
             "integer"
           ],
-          "count": 327,
+          "count": 329,
           "samples": [
             "examples/file_copy_small.باء:1061",
             "examples/file_copy_small.باء:1074",
@@ -3730,7 +3756,7 @@
           "operands": [
             "integer"
           ],
-          "count": 4881,
+          "count": 4891,
           "samples": [
             "examples/file_copy_small.باء:1063",
             "examples/file_copy_small.باء:1064",
@@ -3755,17 +3781,17 @@
             "symbol",
             "string"
           ],
-          "count": 241,
+          "count": 247,
           "samples": [
             "examples/error_handling_demo.باء:1",
-            "examples/error_handling_demo.باء:714",
+            "examples/error_handling_demo.باء:723",
             "examples/file_copy_small.باء:1"
           ]
         },
         {
           "directive": ".text",
           "operands": [],
-          "count": 115,
+          "count": 117,
           "samples": [
             "examples/error_handling_demo.باء:6",
             "examples/file_copy_small.باء:6",
@@ -3791,38 +3817,42 @@
         },
         {
           "name": ".rdata",
-          "count": 241
+          "count": 247
         },
         {
           "name": ".text",
-          "count": 115
+          "count": 117
         }
       ],
       "symbols": {
-        "defined": 699,
-        "global-declaration": 351,
-        "local": 4539
+        "defined": 717,
+        "global-declaration": 363,
+        "local": 4651
       },
       "registers": [
         {
           "name": "%al",
-          "count": 152
+          "count": 156
         },
         {
           "name": "%bl",
-          "count": 1239
+          "count": 1255
         },
         {
           "name": "%cl",
-          "count": 125
+          "count": 127
         },
         {
           "name": "%dil",
-          "count": 1501
+          "count": 1522
+        },
+        {
+          "name": "%dl",
+          "count": 24
         },
         {
           "name": "%eax",
-          "count": 197
+          "count": 203
         },
         {
           "name": "%ebx",
@@ -3830,31 +3860,35 @@
         },
         {
           "name": "%ecx",
-          "count": 45
+          "count": 47
         },
         {
           "name": "%edi",
-          "count": 20
+          "count": 25
+        },
+        {
+          "name": "%edx",
+          "count": 4
         },
         {
           "name": "%esi",
-          "count": 52
+          "count": 54
         },
         {
           "name": "%r10",
-          "count": 17547
+          "count": 17923
         },
         {
           "name": "%r10b",
-          "count": 6356
+          "count": 6529
         },
         {
           "name": "%r10d",
-          "count": 379
+          "count": 398
         },
         {
           "name": "%r11",
-          "count": 3438
+          "count": 3466
         },
         {
           "name": "%r11b",
@@ -3862,47 +3896,47 @@
         },
         {
           "name": "%r12",
-          "count": 5729
+          "count": 5905
         },
         {
           "name": "%r12b",
-          "count": 1017
+          "count": 1044
         },
         {
           "name": "%r12d",
-          "count": 10
-        },
-        {
-          "name": "%r13",
-          "count": 4200
-        },
-        {
-          "name": "%r13b",
-          "count": 997
-        },
-        {
-          "name": "%r13d",
           "count": 15
         },
         {
+          "name": "%r13",
+          "count": 4336
+        },
+        {
+          "name": "%r13b",
+          "count": 1033
+        },
+        {
+          "name": "%r13d",
+          "count": 19
+        },
+        {
           "name": "%r14",
-          "count": 3609
+          "count": 3669
         },
         {
           "name": "%r14b",
-          "count": 1030
+          "count": 1050
         },
         {
           "name": "%r14d",
-          "count": 5
+          "count": 7
         },
         {
           "name": "%r15",
-          "count": 3110
+          "count": 3194
         },
         {
           "name": "%r15b",
-          "count": 1142
+          "count": 1168
         },
         {
           "name": "%r15d",
@@ -3910,47 +3944,47 @@
         },
         {
           "name": "%r8",
-          "count": 142
+          "count": 152
         },
         {
           "name": "%r9",
-          "count": 36
+          "count": 46
         },
         {
           "name": "%rax",
-          "count": 8233
+          "count": 8482
         },
         {
           "name": "%rbp",
-          "count": 17747
+          "count": 18455
         },
         {
           "name": "%rbx",
-          "count": 7234
+          "count": 7340
         },
         {
           "name": "%rcx",
-          "count": 2814
+          "count": 2884
         },
         {
           "name": "%rdi",
-          "count": 9638
+          "count": 9867
         },
         {
           "name": "%rdx",
-          "count": 2866
+          "count": 3001
         },
         {
           "name": "%rip",
-          "count": 1078
+          "count": 1084
         },
         {
           "name": "%rsi",
-          "count": 11000
+          "count": 11313
         },
         {
           "name": "%rsp",
-          "count": 6467
+          "count": 6623
         },
         {
           "name": "%si",
@@ -3958,7 +3992,7 @@
         },
         {
           "name": "%sil",
-          "count": 1767
+          "count": 1841
         },
         {
           "name": "%xmm0",
@@ -3984,11 +4018,11 @@
         },
         {
           "form": "instruction:call:symbol",
-          "count": 1582
+          "count": 1613
         },
         {
           "form": "instruction:leaq:memory-rip-relative,register",
-          "count": 958
+          "count": 964
         },
         {
           "form": "instruction:movl:memory-rip-relative,register",
@@ -4020,6 +4054,7 @@
         "tests/integration/backend/backend_cast_pointer_diff_test.baa",
         "tests/integration/backend/backend_const_pointer_rules_test.baa",
         "tests/integration/backend/backend_custom_startup_test.baa",
+        "tests/integration/backend/backend_div_spilled_divisor_v073_test.baa",
         "tests/integration/backend/backend_dynamic_memory_noheader_test.baa",
         "tests/integration/backend/backend_dynamic_memory_test.baa",
         "tests/integration/backend/backend_enum_struct_test.baa",
@@ -4081,6 +4116,7 @@
         "tests/integration/backend/backend_scan_arabic_test.baa",
         "tests/integration/backend/backend_scope_test.baa",
         "tests/integration/backend/backend_sha256_file_v066_test.baa",
+        "tests/integration/backend/backend_signed_div_overflow_v073_test.baa",
         "tests/integration/backend/backend_sizeof_static_init_v073_test.baa",
         "tests/integration/backend/backend_stackargs_test.baa",
         "tests/integration/backend/backend_static_storage_test.baa",
@@ -4337,7 +4373,7 @@
           ]
         }
       ],
-      "compiled_source_count": 112,
+      "compiled_source_count": 114,
       "compile_failures": []
     }
   }

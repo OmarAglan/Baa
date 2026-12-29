@@ -384,6 +384,27 @@ static void regalloc_legalize_setcc(MachineBlock* block, MachineInst* inst)
     inst->dst = scratch;
 }
 
+/**
+ * @brief المقسوم عليه المسرّب يُحمَّل في R11 قبل القسمة.
+ *
+ *   idiv [m]  →  mov [m], r11 ; idiv r11
+ *   div  [m]  →  mov [m], r11 ; div  r11
+ *
+ * مُصدِّر نظم يقبل القسمة على سجل فقط. RAX وRDX محجوزان للمقسوم فلا يصلحان هنا.
+ */
+static void regalloc_legalize_div(MachineBlock* block, MachineInst* inst)
+{
+    if (inst->op != MACH_IDIV && inst->op != MACH_DIV) return;
+    if (inst->src1.kind != MACH_OP_MEM) return;
+
+    int bits = inst->src1.size_bits > 0 ? inst->src1.size_bits : 64;
+    MachineOperand scratch = mach_op_vreg(PHYS_R11, bits);
+    MachineInst* load = mach_inst_new(MACH_MOV, scratch, inst->src1, mach_op_none());
+    if (!load) return;
+    mach_block_insert_before_local(block, inst, load);
+    inst->src1 = scratch;
+}
+
 void regalloc_legalize(RegAllocCtx *ctx)
 {
     if (!ctx || !ctx->func)
@@ -394,6 +415,7 @@ void regalloc_legalize(RegAllocCtx *ctx)
         for (MachineInst *inst = block->first; inst; inst = inst->next)
         {
             regalloc_legalize_imul(block, inst);
+            regalloc_legalize_div(block, inst);
             regalloc_legalize_int_float_cvt(block, inst);
             regalloc_legalize_setcc(block, inst);
         }

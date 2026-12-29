@@ -1,6 +1,6 @@
 # Baa Freestanding v0 (`freestanding-v0`)
 
-> **Status:** draft, waiting for the owner's review | **Nothing here is implemented yet**
+> **Status:** approved 2026-12-29 | **Not implemented yet:** section 8 lists what is missing
 
 This contract says what a Baa object must look like, and what it must never
 contain, so that a kernel written in C++ can link it and call it. Its first
@@ -192,7 +192,6 @@ and C6. Tests must now prove it for every module.
 | O3 | Data has no alignment. An `ص٦٤` array after a `منطقي` started at an odd address. |
 | C7 | No limit: a 16,000-byte frame compiles without a warning. |
 | Section 4 | Nothing is refused. `اطبع` compiles, and fails only when the kernel is linked. |
-| Section 6 | `INT64_MIN / -1` stops the program (`0xC0000095` on Windows). `BAA_IR_SPECIFICATION.md` already promises that it wraps, so this is a bug in hosted programs too. |
 
 ---
 
@@ -226,3 +225,4 @@ access and atomics are the likely next steps. Each comes when a module needs it.
 | Date | Change |
 |---|---|
 | 2026-12-26 | First draft |
+| 2026-12-29 | Approved. The `INT64_MIN / -1` gap is closed: Baa now wraps it on every target. |

@@ -47,11 +47,19 @@ static const char* emit_data_dir_for_type(IRType* t, int* out_size_bytes) {
 static void emit_data_section(MachineModule* module, FILE* out) {
     if (!module || module->global_count == 0) return;
 
-    fprintf(out, "\n.data\n");
+    const bool freestanding = baa_target_is_freestanding(g_emit_target);
+    if (!freestanding) fprintf(out, "\n.data\n");
 
     for (IRGlobal* g = module->globals; g; g = g->next) {
         if (!g->name) continue;
         if (g->is_extern) continue;
+
+        // x86_64-none: الثوابت في قسم القراءة، وكل كائن على محاذاته (O2 وO3).
+        if (freestanding) {
+            if (g->is_const) emit_rodata_section(out);
+            else fprintf(out, ".data\n");
+            fprintf(out, "    .balign %d\n", BAA_FREESTANDING_DATA_ALIGN);
+        }
 
         if (g->is_internal) {
             if (g_emit_target && g_emit_target->obj_format == BAA_OBJFORMAT_ELF) {

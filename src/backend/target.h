@@ -34,6 +34,14 @@ typedef enum {
 // حجم صفحة المكدس على Windows: إطار أكبر منها يُحجز صفحة صفحة مع لمس كل صفحة.
 #define BAA_COFF_STACK_PAGE_BYTES 4096
 
+// أكبر إطار مكدس لدالة في x86_64-none (القاعدة C7): إطار أكبر قد يقفز فوق صفحة
+// الحراسة التي تلي مكدس النواة.
+#define BAA_FREESTANDING_MAX_FRAME_BYTES 4096
+
+// محاذاة كل كائن بيانات في x86_64-none (القاعدة O3). الهياكل تصل إلى الخلفية
+// كمصفوفات بايتات بلا محاذاتها، فنستخدم أكبر محاذاة طبيعية في اللغة للجميع.
+#define BAA_FREESTANDING_DATA_ALIGN 8
+
 // ============================================================================
 // اتفاقية الاستدعاء (Calling Convention)
 // ============================================================================
@@ -89,6 +97,7 @@ typedef struct BaaTarget {
 
 const BaaTarget* baa_target_builtin_windows_x86_64(void);
 const BaaTarget* baa_target_builtin_linux_x86_64(void);
+const BaaTarget* baa_target_builtin_none_x86_64(void);
 
 /**
  * @brief الهدف الافتراضي حسب نظام بناء المترجم (host).
@@ -101,6 +110,7 @@ const BaaTarget* baa_target_host_default(void);
  * يدعم:
  * - "x86_64-windows"
  * - "x86_64-linux"
+ * - "x86_64-none" (بلا نظام تشغيل: docs/FREESTANDING_V0.md)
  */
 const BaaTarget* baa_target_parse(const char* s);
 

@@ -42,6 +42,11 @@ BaaNazmEmitResult emit_nazm_module(const MachineModule *module,
                                    const BaaTarget *target);
 
 /**
+ * @brief هل يحجز نظم هذا الاسم (اسم سجل أو بادئة)، فيُكتب بغير حروفه الأصلية؟
+ */
+bool emit_nazm_renames_symbol(const char *name);
+
+/**
  * @brief إصدار مصدر نظم مع خريطة `baa-nazm-source-map-v1` اختيارية.
  *
  * تربط الخريطة أسطر نظم المولدة بملف/سطر/عمود باء الأصلي، وتحفظ المسارات

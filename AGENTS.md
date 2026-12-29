@@ -5,6 +5,7 @@ Pipeline: `Lexer -> Parser -> Semantic Analysis -> IR -> Optimizer -> Backend (I
 Targets:
 - `x86_64-windows` (COFF + Windows x64 ABI)
 - `x86_64-linux` (ELF + SystemV AMD64 ABI)
+- `x86_64-none` (ELF object only, no operating system: `docs/FREESTANDING_V0.md`)
 
 ## 1) Repo Layout
 - Compiler sources: `src/*.c`
@@ -105,7 +106,7 @@ Then confirm stderr includes the test `// EXPECT:` marker text.
 ## 5) Useful Compiler Flags
 - Optimization: `-O0`, `-O1`, `-O2`
 - Validation: `--verify`, `--verify-ir`, `--verify-ssa`, `--verify-gate`
-- Target: `--target=x86_64-windows|x86_64-linux`
+- Target: `--target=x86_64-windows|x86_64-linux|x86_64-none`
 - Output: `-S` (assembly), `-c` (object)
 - Code model: `-fPIC`, `-fPIE`, `-mcmodel=small`
 - Stack protector (ELF): `-fstack-protector`, `-fstack-protector-all`

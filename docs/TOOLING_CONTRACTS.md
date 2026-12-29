@@ -769,6 +769,6 @@ section 11.
 PyramidOS experiments should consume:
 
 - target specs,
-- freestanding mode,
+- the `x86_64-none` target ([freestanding-v0](FREESTANDING_V0.md)),
 - object-only output,
 - ABI/layout test outputs.

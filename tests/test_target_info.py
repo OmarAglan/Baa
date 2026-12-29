@@ -60,7 +60,7 @@ class TargetInfoTests(unittest.TestCase):
         self.assertEqual(data["selected_target"], self.host_name)
 
         targets = {target["name"]: target for target in data["targets"]}
-        self.assertEqual(set(targets), {"x86_64-windows", "x86_64-linux"})
+        self.assertEqual(set(targets), {"x86_64-windows", "x86_64-linux", "x86_64-none"})
         self.assertEqual(targets["x86_64-windows"]["object_format"], "coff")
         self.assertEqual(targets["x86_64-windows"]["executable_suffix"], ".exe")
         self.assertEqual(targets["x86_64-linux"]["object_format"], "elf")
@@ -73,6 +73,19 @@ class TargetInfoTests(unittest.TestCase):
         self.assertTrue(host["capabilities"]["nazm_source"])
         self.assertTrue(host["capabilities"]["structured_arch_ops"])
         self.assertFalse(host["capabilities"]["inline_asm"])
+
+    def test_freestanding_target_writes_objects_only_on_every_host(self) -> None:
+        proc = self.run_baa("--target=x86_64-none", "--target-info=json")
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["selected_target"], "x86_64-none")
+        target = next(item for item in data["targets"] if item["name"] == "x86_64-none")
+        self.assertEqual(target["object_format"], "elf")
+        self.assertFalse(target["is_host"])
+        self.assertTrue(target["capabilities"]["object"])
+        self.assertTrue(target["capabilities"]["assembly"])
+        for capability in ("link", "libc", "stdlib", "pic", "pie", "stack_protector"):
+            self.assertFalse(target["capabilities"][capability], capability)
 
     def test_target_selection_does_not_change_host_capabilities(self) -> None:
         selected = "x86_64-linux" if self.host_name.endswith("windows") else "x86_64-windows"

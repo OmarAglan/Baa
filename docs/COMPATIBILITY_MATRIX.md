@@ -37,7 +37,7 @@ A project may release independently as long as it stays compatible with the cont
 | `structure-json-v1` | Baa | Baa-LSP, Qalam |
 | `target-spec-v1` | Baa | Takween, PyramidOS experiments |
 | `conformance-v1` | Baa | Baa, future compilers/tools |
-| `freestanding-v0` | Baa | PyramidOS experiments |
+| `freestanding-v0` ([implemented, not admitted](FREESTANDING_V0.md)) | Baa | PyramidOS experiments |
 | `baa-nazm-boundary-v0` | Baa + Nazm | Baa backend, Nazm CLI/API |
 | `nazm-api-v1` | Nazm | embedded default of Baa release builds, API/CLI parity gates |
 | `nazm-capabilities-v1` | Nazm | Baa and Takween cache fingerprints |
@@ -65,7 +65,7 @@ A project may release independently as long as it stays compatible with the cont
 | v0.7.2 | non-default shadow subprocess | Takween integration | Qalam integration | host tools only | diagnostics-json-v1, tokens-json-v1, symbols-json-v1, completion-data-json-v1, semantic-query-json-v1 |
 | v0.8.x | parity hardening; still gated | stable integration | stable integration | host tools only | conformance-v1 draft, target-spec-v1 |
 | v0.9.0 | default decision only after parity signoff | stable through 1.0 review | stable through 1.0 review | freestanding plan only | all v1 hosted contracts frozen |
-| v0.10.x/post-v0.9 | admitted path or explicit external-assembler fallback | stable | stable | tiny mixed-link experiments | freestanding-v0, architecture target decision |
+| v0.10.x/post-v0.9 | admitted path or explicit external-assembler fallback | stable | stable | tiny mixed-link experiments | freestanding-v0 (`x86_64-none`) |
 
 ### Current admitted ecosystem snapshot
 
@@ -136,7 +136,8 @@ default kit until its standalone installer lifecycle passes.
 Pyramid-Engine is a future hosted scripting consumer. `baa-embedding-v0` is
 only a planning name until ABI/FFI, runtime ownership, debugger, module loading,
 and hot-reload semantics pass consumer-side tests. PyramidOS remains a separate
-freestanding consumer behind its v0.9 and architecture-target gates.
+freestanding consumer: `freestanding-v0` is implemented for `x86_64-none`, and is
+admitted only when PyramidOS boots with a Baa module linked in.
 
 ---
 

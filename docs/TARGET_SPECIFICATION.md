@@ -8,7 +8,7 @@ This document defines how Baa describes compilation targets.
 
 ## 1. Purpose
 
-Baa currently supports hosted x86-64 Windows/Linux targets. Future OS-development work needs explicit freestanding targets such as `i386-elf` and `i386-pyramidos`.
+Baa supports hosted x86-64 Windows and Linux targets, and `x86_64-none`, which has no operating system and produces objects for a kernel to link.
 
 Target specifications make target behavior explicit instead of scattering it across backend code.
 
@@ -27,8 +27,7 @@ Examples:
 ```text
 x86_64-windows
 x86_64-linux
-i386-elf
-i386-pyramidos
+x86_64-none
 ```
 
 ---
@@ -112,27 +111,14 @@ Freestanding targets must not assume:
 
 ## 6. PyramidOS Requirements
 
-A future PyramidOS target needs:
+PyramidOS runs on x86-64. Its target is `x86_64-none`, and
+[freestanding-v0](FREESTANDING_V0.md) is the contract: what the object may
+contain, what the language allows, and how Baa and C++ call each other. The
+earlier 32-bit plan (`i386-elf`, `i386-pyramidos`) had no consumer left and was
+removed.
 
-- 32-bit code generation,
-- `i386` or `i686` architecture,
-- ELF object output,
-- freestanding mode,
-- no stdlib by default,
-- no libc lowering,
-- custom linker script compatibility,
-- section placement controls,
-- packed/aligned structs,
-- volatile memory access,
-- inline assembly for privileged instructions,
-- object-only output for mixed C/Baa kernel linking.
-
-Recommended first target names:
-
-```text
-i386-elf
-i386-pyramidos
-```
+Kernel code beyond pure modules still needs volatile memory access, atomics,
+packed structs and section placement. The contract lists them as later steps.
 
 ---
 
@@ -142,6 +128,7 @@ i386-pyramidos
 baa --target-info=json
 baa --target=x86_64-linux --target-info=json
 baa --target=x86_64-linux file.baa
+baa --target=x86_64-none -O2 -c module.baa -o module.o
 ```
 
 `--target-info=json` emits `target-info-v1`. The document includes the compiler version,
@@ -152,6 +139,8 @@ direct Arabic Nazm roots, and inline assembly. `nazm_source` means the driver
 can send a `.نظم` root to the configured/PATH Nazm CLI. General object emission
 and linking remain true only for the host target; direct or generated Nazm
 object-only invocations may select the other implemented object format.
+`x86_64-none` reports `object` true on every host, because Nazm writes the same
+object everywhere, and `link`, `libc` and `stdlib` false.
 
 ---
 

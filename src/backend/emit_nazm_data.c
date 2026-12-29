@@ -381,8 +381,33 @@ static bool nazm_module_defines_global(const MachineModule *module,
     return false;
 }
 
-static unsigned nazm_write_globals(FILE *out, const MachineModule *module)
+// في x86_64-none: الثوابت في قسم القراءة، وكل كائن على محاذاته (القاعدتان O2 وO3).
+static unsigned nazm_write_freestanding_storage(FILE *out,
+                                                const MachineModule *module,
+                                                bool constants)
 {
+    unsigned lines = 0;
+    for (const IRGlobal *global = module->globals; global; global = global->next)
+    {
+        if (global->is_extern || global->is_const != constants) continue;
+        if (lines == 0)
+        {
+            fputs(constants ? ".بيانات_للقراءة\n" : ".بيانات\n", out);
+            lines += 1;
+        }
+        fputs("    .محاذاة ", out);
+        nazm_write_unsigned(out, BAA_FREESTANDING_DATA_ALIGN);
+        fputc('\n', out);
+        lines += 1 + nazm_write_global(out, global);
+    }
+    return lines;
+}
+
+static unsigned nazm_write_globals(FILE *out,
+                                   const MachineModule *module,
+                                   const BaaTarget *target)
+{
+    const bool freestanding = baa_target_is_freestanding(target);
     unsigned lines = 0;
     bool has_storage = false;
 
@@ -391,6 +416,9 @@ static unsigned nazm_write_globals(FILE *out, const MachineModule *module)
         if (global->is_extern &&
             !nazm_module_defines_global(module, global->name))
         {
+            if (freestanding &&
+                !baa_module_references_symbol(module, global->name))
+                continue;
             fputs(".خارجي ", out);
             nazm_write_symbol(out, global->name);
             fputc('\n', out);
@@ -403,6 +431,9 @@ static unsigned nazm_write_globals(FILE *out, const MachineModule *module)
     }
 
     if (!has_storage) return lines;
+    if (freestanding)
+        return lines + nazm_write_freestanding_storage(out, module, true) +
+               nazm_write_freestanding_storage(out, module, false);
     fputs(".بيانات\n", out);
     lines += 1;
     for (const IRGlobal *global = module->globals; global; global = global->next)

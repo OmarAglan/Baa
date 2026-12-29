@@ -137,7 +137,8 @@ edits, and files outside the active document or declared workspace.
 | `B9000`-`B9999` | internal compiler errors |
 
 Current diagnostics use this range at family granularity: `B0001` for syntax-family
-errors, `B1000` for semantic-family errors, and `B1100`-`B1105` for the current warning
+errors, `B1000` for semantic-family errors, `B1200`-`B1201` for constructs and names that
+`x86_64-none` refuses, `B4001`-`B4002` for its backend checks, and `B1100`-`B1105` for the current warning
 types. Text headers also include a derived category label, for example
 `[Error] [B1000] [semantic] ...`. `--diagnostics=json` emits the same codes, derived
 categories, primary spans, and hints in machine-readable form. `--explain <CODE>` provides

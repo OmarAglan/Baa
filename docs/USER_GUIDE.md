@@ -219,7 +219,7 @@ baa [options] <source.baa> [-o <output>]
 | `--version` | Display compiler version and, when Nazm is linked in, its version, source revision and mode. | `.\baa.exe --version` |
 | `--explain <CODE>` | Print an Arabic explanation for a stable diagnostic code. | `.\baa.exe --explain B1000` |
 | `-O0` / `-O1` / `-O2` | Optimization levels (default: `-O1`). | `.\baa.exe -O2 main.baa` |
-| `--target=<t>` | Select backend target (`x86_64-windows` or `x86_64-linux`). `-c --assembler=nazm` may write the other target's object format; final cross-linking remains deferred. | `.\baa.exe --target=x86_64-linux main.baa` |
+| `--target=<t>` | Select backend target (`x86_64-windows`, `x86_64-linux`, or `x86_64-none` for kernel objects). `-c --assembler=nazm` may write the other target's object format; final cross-linking remains deferred. | `.\baa.exe --target=x86_64-linux main.baa` |
 | `--startup=custom` | Append the default Arabic startup symbol `الرئيسية_بدء` to explicit `-S` output; final hosted links already use it. | `.\baa.exe -S --startup=custom main.baa -o app.s` |
 | `--dump-ir` | Print Baa IR (Arabic) after semantic analysis. | `.\baa.exe --dump-ir main.baa` |
 | `--emit-ir` | Write Baa IR (Arabic) to `<input>.ir` after semantic analysis. | `.\baa.exe --emit-ir main.baa` |

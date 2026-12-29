@@ -584,7 +584,10 @@ static MachineOperand isel_lower_value(ISelCtx *ctx, IRValue *val)
     case IR_VAL_FUNC:
         // مرجع دالة كقيمة: نُحوّله إلى عنوان في سجل عبر LEA (RIP-relative).
         {
-            const char* nm = isel_translate_func_name(val->data.global_name);
+            // في x86_64-none لا توجد printf/scanf: الاسم هو ما كتبه المصدر.
+            const char* nm = ctx && baa_target_is_freestanding(ctx->target)
+                ? val->data.global_name
+                : isel_translate_func_name(val->data.global_name);
             if (!ctx || !ctx->mfunc || !ctx->mblock)
             {
                 return mach_op_global(nm ? nm : "???");

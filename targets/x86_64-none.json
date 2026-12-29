@@ -1,0 +1,31 @@
+{
+  "schema_version": "target-spec-v1",
+  "name": "x86_64-none",
+  "arch": "x86_64",
+  "bits": 64,
+  "environment": "freestanding",
+  "object_format": "elf",
+  "executable_suffix": "",
+  "assembly_syntax": "gas-att",
+  "pointer_width": 64,
+  "endianness": "little",
+  "calling_convention": "sysv-amd64",
+  "stack_alignment": 16,
+  "supports_libc": false,
+  "supports_stdlib": false,
+  "default_linker": "none",
+  "features": {
+    "pic": false,
+    "pie": false,
+    "stack_protector": false,
+    "inline_asm": false,
+    "freestanding": true,
+    "red_zone": false,
+    "floating_point": false,
+    "max_frame_bytes": 4096
+  },
+  "notes": [
+    "Object output only; the consumer links with its own linker script.",
+    "Contract: docs/FREESTANDING_V0.md (freestanding-v0)."
+  ]
+}

@@ -17,8 +17,7 @@ SCHEMA_VERSION = "target-spec-v1"
 REQUIRED_TARGET_FILES = {
     "x86_64-linux.json",
     "x86_64-windows.json",
-    "i386-elf.experimental.json",
-    "i386-pyramidos.experimental.json",
+    "x86_64-none.json",
 }
 
 COMMON_REQUIRED_FIELDS = {
@@ -125,28 +124,27 @@ class TargetSpecificationTests(unittest.TestCase):
         self.assertEqual(self.specs["x86_64-windows.json"]["executable_suffix"], ".exe")
         self.assertEqual(self.specs["x86_64-linux.json"]["executable_suffix"], "")
 
-    def test_i386_targets_remain_experimental_and_freestanding(self) -> None:
-        for file_name in ("i386-elf.experimental.json", "i386-pyramidos.experimental.json"):
-            spec = self.specs[file_name]
-            with self.subTest(target=file_name):
-                self.assertEqual(spec["status"], "experimental-post-v0.9")
-                self.assertEqual(spec["arch"], "i386")
-                self.assertEqual(spec["bits"], 32)
-                self.assertEqual(spec["pointer_width"], 32)
-                self.assertEqual(spec["environment"], "freestanding")
-                self.assertEqual(spec["object_format"], "elf")
-                self.assertEqual(spec["calling_convention"], "cdecl-i386")
-                self.assertFalse(spec["supports_libc"])
-                self.assertFalse(spec["supports_stdlib"])
-                self.assertTrue(spec["features"]["freestanding"])
-                self.assertTrue(spec["features"]["volatile"])
-                self.assertTrue(spec["features"]["packed_structs"])
-                self.assertTrue(spec["features"]["custom_sections"])
+    def test_freestanding_target_matches_its_contract(self) -> None:
+        spec = self.specs["x86_64-none.json"]
+        self.assertEqual(spec["arch"], "x86_64")
+        self.assertEqual(spec["environment"], "freestanding")
+        self.assertEqual(spec["object_format"], "elf")
+        self.assertEqual(spec["calling_convention"], "sysv-amd64")
+        self.assertEqual(spec["stack_alignment"], 16)
+        self.assertFalse(spec["supports_libc"])
+        self.assertFalse(spec["supports_stdlib"])
+        self.assertEqual(spec["default_linker"], "none")
+        self.assertTrue(spec["features"]["freestanding"])
+        for feature in ("pic", "pie", "stack_protector", "red_zone", "floating_point"):
+            self.assertFalse(spec["features"][feature], feature)
+        header = (ROOT / "src" / "backend" / "target.h").read_text(encoding="utf-8")
+        limit = spec["features"]["max_frame_bytes"]
+        self.assertIn(f"#define BAA_FREESTANDING_MAX_FRAME_BYTES {limit}\n", header)
 
     def test_target_spec_document_covers_schema_and_seed_targets(self) -> None:
         text = TARGET_SPEC_DOC.read_text(encoding="utf-8")
         self.assertIn(SCHEMA_VERSION, text)
-        for target_name in ("x86_64-linux", "x86_64-windows", "i386-elf", "i386-pyramidos"):
+        for target_name in ("x86_64-linux", "x86_64-windows", "x86_64-none"):
             with self.subTest(target=target_name):
                 self.assertIn(target_name, text)
         for field in COMMON_REQUIRED_FIELDS:

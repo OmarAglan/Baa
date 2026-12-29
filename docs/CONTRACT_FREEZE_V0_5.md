@@ -86,7 +86,8 @@ Evidence:
 - Windows/Linux strict builds and release receipts
 
 Calling conventions, register roles, pointer width, stack alignment, object format, and
-cross-target `-S` behavior are frozen. Freestanding/i386 profiles are explicitly excluded.
+cross-target `-S` behavior are frozen. Freestanding profiles are explicitly excluded; the later
+`x86_64-none` target has its own contract, `docs/FREESTANDING_V0.md`.
 
 ## 4. IR Contract
 

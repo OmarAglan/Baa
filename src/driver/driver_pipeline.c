@@ -231,6 +231,13 @@ static BaaCompilerExitCode compile_one_ir(const CompilerConfig *config,
         if (early_obj_file && early_obj_file != config->output_file) free(early_obj_file);
         return BAA_COMPILER_EXIT_SOURCE_ERROR;
     }
+    if (!driver_freestanding_source_ok(config, current_input, ast))
+    {
+        lexer_free_dependencies(&lexer);
+        free(source);
+        if (early_obj_file && early_obj_file != config->output_file) free(early_obj_file);
+        return BAA_COMPILER_EXIT_SOURCE_ERROR;
+    }
     if (config->time_phases) phase_times->analyze_s += (driver_time_seconds() - t0);
 
     if (g_warning_config.warnings_as_errors && warning_has_occurred())
@@ -527,6 +534,16 @@ static BaaCompilerExitCode compile_one_ir(const CompilerConfig *config,
         return BAA_COMPILER_EXIT_INTERNAL_ERROR;
     }
     if (config->time_phases) phase_times->regalloc_s += (driver_time_seconds() - t0);
+
+    if (!driver_freestanding_module_ok(config, current_input, mach_module))
+    {
+        mach_module_free(mach_module);
+        ir_module_free(ir_module);
+        lexer_free_dependencies(&lexer);
+        free(source);
+        if (early_obj_file && early_obj_file != config->output_file) free(early_obj_file);
+        return BAA_COMPILER_EXIT_SOURCE_ERROR;
+    }
 
     if (config->emit_nazm ||
         (config->assembly_only && config->assembler == BAA_ASSEMBLER_NAZM))

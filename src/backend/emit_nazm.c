@@ -10,11 +10,14 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "freestanding.h"
 #include "regalloc.h"
 
 static BaaNazmEmitResult nazm_validate_globals(const MachineModule *module);
 static BaaNazmEmitResult nazm_validate_string_tables(const MachineModule *module);
-static unsigned nazm_write_globals(FILE *out, const MachineModule *module);
+static unsigned nazm_write_globals(FILE *out,
+                                   const MachineModule *module,
+                                   const BaaTarget *target);
 static unsigned nazm_write_string_tables(FILE *out, const MachineModule *module);
 static void nazm_write_symbol(FILE *out, const char *name);
 static void nazm_write_symbolic_memory_operand(FILE *out, const char *name);
@@ -693,6 +696,11 @@ static void nazm_write_symbol(FILE *out, const char *name)
     fputs(name, out);
 }
 
+bool emit_nazm_renames_symbol(const char *name)
+{
+    return nazm_symbol_needs_escape(name);
+}
+
 static unsigned nazm_write_arabic_abi_externals(FILE *out)
 {
     unsigned lines = 0;
@@ -820,6 +828,9 @@ BaaNazmEmitResult emit_nazm_module_with_source_map(const MachineModule *module,
         return result;
     }
 
+    const bool freestanding = baa_target_is_freestanding(target);
+    g_nazm_hosted_names = !freestanding;
+
     BaaNazmEmitResult validation = nazm_validate_module(module, target);
     if (validation.status != BAA_NAZM_EMIT_OK) return validation;
 
@@ -837,16 +848,19 @@ BaaNazmEmitResult emit_nazm_module_with_source_map(const MachineModule *module,
     fputs("; مصدر نظم مولد من باء\n", out);
     map.generated_line = 1;
     map.generated_line += nazm_write_string_tables(out, module);
-    map.generated_line += nazm_write_globals(out, module);
+    map.generated_line += nazm_write_globals(out, module, target);
     fputs(".نص\n", out);
     map.generated_line += 1;
-    map.generated_line += nazm_write_arabic_abi_externals(out);
+    if (!freestanding)
+        map.generated_line += nazm_write_arabic_abi_externals(out);
 
     for (const MachineFunc *func = module->funcs; func; func = func->next)
     {
         if (func->is_prototype && func->name && func->name[0] &&
             !nazm_arabic_abi_symbol(func->name) &&
-            !nazm_identifier_has_ascii_letter(func->name))
+            !nazm_identifier_has_ascii_letter(func->name) &&
+            (!freestanding ||
+             baa_module_references_symbol(module, func->name)))
         {
             fputs(".خارجي ", out);
             nazm_write_symbol(out, func->name);

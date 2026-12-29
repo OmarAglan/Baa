@@ -1601,7 +1601,7 @@
 * \[x] `docs/SDK\\\_RELEASE\\\_PLAN.md` — future Baa SDK bundle/versioning plan, covered by `tests/test_integration_artifacts.py`.
 * \[x] `targets/x86\\\_64-linux.json` and `targets/x86\\\_64-windows.json` — first hosted target descriptors, validated in QA.
 
-  \[x] `targets/i386-elf.experimental.json` and `targets/i386-pyramidos.experimental.json` — planning descriptors only, not supported targets yet; QA keeps them experimental/freestanding.
+  \[x] `targets/x86_64-none.json` — freestanding target descriptor; it replaced the two i386 planning descriptors.
 
   ### v0.7.0: Takween Integration Contract 🏗️
 
@@ -1716,7 +1716,7 @@
 * \[ ] **Full release QA** — Windows + Linux quick/full/stress/release gates.
 * \[ ] **Book + spec sync** — all docs updated to v0.9.0.
 * \[ ] **Stage-0 bootstrap plan only** — define future self-hosting stages, rollback, and parity gates; do not make self-hosting the mainline compiler yet.
-* \[ ] **Freestanding OS-dev profile plan only** — define the future `i386-elf`/`i386-pyramidos` path for PyramidOS experiments; do not move PyramidOS kernel core to Baa yet.
+* \[ ] **Freestanding OS-dev profile plan only** — define the `x86_64-none` path for PyramidOS experiments (`docs/FREESTANDING_V0.md`); do not move PyramidOS kernel core to Baa yet.
 * \[ ] \*\*Compatibility matrix freeze\*\* — Baa/Takween/Qalam contract versions are listed and stable through 1.0 review.
 * \[ ] \*\*Conformance suite v1 seed\*\* — syntax, semantics, diagnostics, stdlib, ABI, and target tests define the stable-beta behavior.
 
@@ -1726,7 +1726,7 @@
 
   *Goal: Make Baa capable of compiling small freestanding objects for PyramidOS and OS-development experiments without pretending that the PyramidOS kernel can immediately move from C/Assembly to Baa.*
 
-  > PyramidOS moved to x86-64 in December 2026. The draft contract in `docs/FREESTANDING_V0.md` (`x86_64-none`) replaces the i386 target in this section once it is approved.
+  > PyramidOS runs on x86-64. The approved contract is `docs/FREESTANDING_V0.md`.
 
   ### Scope Decision
 
@@ -1739,28 +1739,19 @@
 
   ### v0.10.0: Freestanding Profile Foundation 🧱
 
-  **Goal:** Add a hosted-vs-freestanding compiler mode split.
+  **Goal:** Compile a pure module to one object that a C++ kernel can link and call.
 
-* \[ ] **`--freestanding` mode** — compile with no hosted OS/runtime assumptions.
-* \[ ] **`--no-stdlib` mode** — reject or disable stdlib calls unless explicitly provided by the target.
-* \[ ] **`--kernel` profile alias** — convenience mode for freestanding, no-stdlib, object-only defaults.
-* \[ ] **Disable hosted builtins** — no implicit lowering to libc/CRT for print, read, files, time, environment, or allocation.
-* \[ ] **Explicit runtime contract diagnostics** — Arabic errors when hosted features are used in freestanding mode.
-* \[ ] **Arbitrary freestanding entry support** — allow kernel/userland symbols other than the hosted Arabic `الرئيسية_بدء` contract.
-* \[ ] **Object-only release gate** — freestanding mode initially produces assembly/object outputs only, not hosted executables.
+  *Implemented 2026-12-29 as `--target=x86_64-none`, by the contract in `docs/FREESTANDING_V0.md`.*
 
-  ### v0.10.1: `i386-elf` / `i386-pyramidos` Target 🎯
+* \[x] **The target is the only switch** — `--target=x86_64-none` replaces the planned `--freestanding`, `--no-stdlib` and `--kernel` options, so no combination is half freestanding.
+* \[x] **Disable hosted builtins** — no implicit lowering to libc/CRT for print, read, files, time, environment, or allocation; a second check stops any symbol the source did not declare.
+* \[x] **Arabic diagnostics** — `B1200`, `B1201`, `B4001` and `B4002` name the construct and its line.
+* \[x] **Object-only release gate** — assembly and object outputs only; linking is refused.
+* \[x] **C++ boundary proven by running** — `tests/test_freestanding.py` builds C++ with kernel options and calls both ways with garbage above every small value, at `-O0`, `-O1` and `-O2`.
 
-  **Goal:** Add the target shape needed by the current 32-bit PyramidOS kernel.
+  ### v0.10.1: `i386-elf` / `i386-pyramidos` Target (dropped)
 
-* \[ ] **`--target=i386-elf` baseline** — 32-bit x86 freestanding object/assembly output.
-* \[ ] **Optional `--target=i386-pyramidos` alias** — PyramidOS-specific ABI/layout defaults once proven useful.
-* \[ ] **32-bit data layout** — pointer size, integer sizes, stack alignment, and aggregate layout documented and verified.
-* \[ ] **cdecl-style call ABI** — stack arguments, return values, caller/callee-saved registers, and name decoration policy.
-* \[ ] **32-bit instruction selection** — lower Baa IR to i386-compatible machine instructions.
-* \[ ] **32-bit register allocation** — EAX/EBX/ECX/EDX/ESI/EDI/EBP/ESP constraints and spilling.
-* \[ ] **GAS/NASM compatibility decision** — choose canonical emitted assembly syntax for PyramidOS builds.
-* \[ ] **Cross-toolchain integration** — support `i686-elf`/`i386-elf` assembler flow where available, without requiring hosted GCC linkage.
+  PyramidOS moved to x86-64 in December 2026, so the 32-bit targets have no consumer.
 
   ### v0.10.2: Kernel-Safety Language Features 🛡️
 
@@ -1779,7 +1770,7 @@
   **Goal:** Prove one tiny Baa object can link into and boot inside PyramidOS without touching critical paths.
 
 * \[ ] **Leaf Baa function object** — compile a tiny non-critical Baa function to an object file.
-* \[ ] **C-callable ABI test** — call the Baa function from C diagnostic code and verify arguments/return value.
+* \[x] **C-callable ABI test** — call the Baa function from C++ and verify arguments/return value (in Baa's CI).
 * \[ ] **Linker script compatibility** — place Baa sections correctly in the PyramidOS image.
 * \[ ] **Symbol map verification** — confirm symbols appear at expected addresses in `kernel.map`.
 * \[ ] **QEMU boot smoke** — boot PyramidOS and run a diagnostic command that exercises the Baa function.
@@ -1811,8 +1802,8 @@
 
   #### OS Development Profile Exit Criteria
 
-* \[ ] **Freestanding mode is real** — no hidden libc/CRT dependency for accepted freestanding programs.
-* \[ ] **i386 target is proven** — assembly/object output matches PyramidOS target expectations.
+* \[x] **Freestanding mode is real** — no hidden libc/CRT dependency for accepted freestanding programs.
+* \[x] **`x86_64-none` target is proven** — objects are checked rule by rule in CI and link at the PyramidOS kernel address.
 * \[ ] **Layout controls are tested** — packed/aligned/section features are verified with compile-time and binary checks.
 * \[ ] **Mixed-link gate passes** — PyramidOS boots in QEMU with one C-called Baa object.
 * \[ ] **Userland path is defined** — Baa has a cleaner first real OS role outside the kernel core.

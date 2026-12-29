@@ -277,6 +277,36 @@ static MachineOperand isel_extend_to_gpr64(ISelCtx *ctx, MachineOperand src, IRT
     return dst;
 }
 
+// القاعدة C5 في x86_64-none: القيمة الأضيق من ٣٢ بتاً تعبر الحدود ممتدة، لأن
+// Clang يثق بالبتات العليا في الطرف الآخر.
+static bool isel_must_extend_at_boundary(const ISelCtx *ctx, IRType *type)
+{
+    return ctx && baa_target_is_freestanding(ctx->target) && type &&
+           type->kind != IR_TYPE_VOID && isel_type_bits(type) < 32;
+}
+
+static MachineOperand isel_extend_at_boundary(ISelCtx *ctx,
+                                              MachineOperand value,
+                                              IRType *type)
+{
+    // المنطقي بلا إشارة هنا: قيمته ٠ أو ١ فقط.
+    const bool is_signed = type->kind != IR_TYPE_I1 && isel_irtype_is_signed_int(type);
+
+    if (value.kind == MACH_OP_IMM)
+    {
+        const int bits = type->kind == IR_TYPE_I1 ? 1 : isel_type_bits(type);
+        const int64_t mask = ((int64_t)1 << bits) - 1;
+        int64_t imm = value.data.imm & mask;
+        if (is_signed && (imm >> (bits - 1)) != 0) imm -= mask + 1;
+        return mach_op_imm(imm, 64);
+    }
+
+    value.size_bits = isel_type_bits(type);
+    MachineOperand wide = mach_op_vreg(mach_func_alloc_vreg(ctx->mfunc), 64);
+    isel_emit(ctx, is_signed ? MACH_MOVSX : MACH_MOVZX, wide, value, mach_op_none());
+    return wide;
+}
+
 static void isel_lower_fbinop(ISelCtx *ctx, IRInst *inst, MachineOp mop)
 {
     if (!inst || inst->operand_count < 2)

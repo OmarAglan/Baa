@@ -10,6 +10,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/), and this
 
 ### Added
 
+- **Target `x86_64-none` (`freestanding-v0`)**: `baa --target=x86_64-none -c`
+  compiles a pure module to one ELF object that a C++ kernel can link and call.
+  The object names no hosted symbol, keeps constants in `.rodata`, aligns every
+  datum, uses no SSE, red zone or thread-local storage, and extends small
+  integers at every call the way Clang expects. Constructs that need libc or the
+  Baa runtime are refused in the semantic pass (`B1200`), as are exported names
+  that Nazm would change (`B1201`); a frame above 4096 bytes is `B4001`. Linking
+  and options the contract does not cover are refused. The target replaces the
+  planned `i386-elf` and `i386-pyramidos` targets, whose descriptors are gone.
+  See `docs/FREESTANDING_V0.md`.
 - **Baa SDK v1 (`baa-sdk-v1`)**: `scripts/package_sdk.py` packages a built
   compiler as a self-contained, versioned SDK: `bin/baa`, `lib/baa` with the
   runtime, `share/baa` with the standard library, targets, docs and examples,

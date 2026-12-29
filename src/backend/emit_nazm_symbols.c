@@ -72,9 +72,12 @@ static const NazmArabicAbiSymbol k_nazm_arabic_abi_symbols[] = {
     {"baa_runtime_sha256_file", "وقت_تشغيل_تجزئة_ملف"},
 };
 
+// في x86_64-none لا يوجد وقت تشغيل مستضاف، فكل اسم هو اسم المصدر نفسه.
+static bool g_nazm_hosted_names = true;
+
 static const char *nazm_arabic_abi_symbol(const char *name)
 {
-    if (!name) return NULL;
+    if (!name || !g_nazm_hosted_names) return NULL;
     for (size_t i = 0;
          i < sizeof(k_nazm_arabic_abi_symbols) /
                  sizeof(k_nazm_arabic_abi_symbols[0]);

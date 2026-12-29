@@ -1,6 +1,6 @@
 # Baa Freestanding v0 (`freestanding-v0`)
 
-> **Status:** approved 2026-12-29 | **Not implemented yet:** section 8 lists what is missing
+> **Status:** implemented 2026-12-29 | **Not admitted yet:** test 4 in section 9 is open
 
 This contract says what a Baa object must look like, and what it must never
 contain, so that a kernel written in C++ can link it and call it. Its first
@@ -41,8 +41,10 @@ baa --target=x86_64-none -O2 -c module.baa -o module.o
   refused: the consumer links with its own linker script.
 - Objects come from Nazm. `--assembler=gas` works with `-S` only.
 - These options are refused with this target: `-fPIC`, `-fPIE`,
-  `-fstack-protector`, `-fstack-protector-all`, `-fruntime-checks` and
-  `--startup=custom`.
+  `-fstack-protector`, `-fstack-protector-all`, `-fruntime-checks`,
+  `--startup=custom` and `--debug-info`, whose sections rule O1 does not allow.
+- Nazm source files (`.نظم`) are refused as inputs: Baa cannot check these rules
+  inside them.
 - There is no entry function. Defining `الرئيسية` is an error.
 - `--target-info=json` lists the target with `object` true, and with `link`,
   `libc`, `stdlib`, `pic`, `pie` and `stack_protector` false.
@@ -134,6 +136,11 @@ Only these types cross in v0:
 extern "C" uint32_t crc32(const uint8_t* bytes, uint64_t count) asm("بصمة");
 ```
 
+- Nazm keeps some names for itself: register names such as `عداد`, `بيانات` and
+  `مكدس`, names that start with `سجل_`, `مؤشر_` or `فهرس_`, and a few prefixes
+  that the compiler generates. A function or a visible global with such a name is
+  a compile error, because the object would hold a different name. A `ساكن`
+  variable may use it.
 - The module's `.baahd` header is the only source for its interface. The C++
   declaration is written by hand in v0, and a test calls every function.
 
@@ -172,26 +179,19 @@ A function that can fail says so in its result.
 
 ## 8. Where Baa stands today
 
-Measured on 2026-12-26 with the development build of Baa 0.6.0 and Nazm, using
-`--target=x86_64-linux`. Small modules (a CRC-32, integer edge cases, a struct,
-a switch, seven arguments) were linked with C++ built for a kernel: no red zone,
-no SSE, kernel code model. They linked at the top 2 GiB with the consumer's
-linker script. The same objects, linked at a low address, were also run on the
-host. The CRC-32 gave the standard check value `0xCBF43926`.
+Every rule above is implemented, and `tests/test_freestanding.py` checks it on
+Windows and Linux in Baa's CI.
 
-**Already true in those modules:** O1, O5, O6, C1 (without `عشري`), C2, C3, C4
-and C6. Tests must now prove it for every module.
-
-**Must change in the compiler:**
-
-| Rule | Today |
+| Rule | How Baa keeps it |
 |---|---|
-| C5 | Small arguments and results keep old bits above the type. C++ built with Clang read `510` where Baa passed the `ط٨` value `254`. |
-| O4 | Every object lists the 45 hosted runtime functions as undefined, used or not. |
-| O2 | `ثابت` arrays are in `.data`, so they can be overwritten. |
-| O3 | Data has no alignment. An `ص٦٤` array after a `منطقي` started at an odd address. |
-| C7 | No limit: a 16,000-byte frame compiles without a warning. |
-| Section 4 | Nothing is refused. `اطبع` compiles, and fails only when the kernel is linked. |
+| Section 4 | The semantic pass refuses the construct with `B1200`, and a reserved name with `B1201`. |
+| O2, O3 | Constants go to `.rodata`. Every datum starts on an 8-byte boundary, the largest alignment any Baa type needs. |
+| O4 | Only symbols that the code uses are listed. Before writing the object, `B4002` stops any symbol that the source did not declare. |
+| C1 | `عشري` is refused, and `B4002` stops any SSE register. |
+| C5 | Each small argument and result is extended just before the call or the return. |
+| C7 | `B4001` gives the frame size and the limit. The size counts the saved registers and the largest set of outgoing arguments. |
+
+What is still open is test 4: no kernel links a Baa module yet.
 
 ---
 
@@ -226,3 +226,4 @@ access and atomics are the likely next steps. Each comes when a module needs it.
 |---|---|
 | 2026-12-26 | First draft |
 | 2026-12-29 | Approved. The `INT64_MIN / -1` gap is closed: Baa now wraps it on every target. |
+| 2026-12-29 | Implemented as `x86_64-none`. Added to the refused list, because the other rules require it: `--debug-info`, `.نظم` inputs, and visible names that Nazm reserves. |

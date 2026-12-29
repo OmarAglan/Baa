@@ -18,8 +18,10 @@ those features are implemented today.
   never falls back to GAS silently.
 - Linking always uses a GCC/LD toolchain (the private one bundled with the Windows installer, or
   the host toolchain). Baa does not ship its own linker.
-- macOS, 32-bit targets, ARM, WebAssembly, and freestanding targets are not supported.
-- `i386-elf`, `i386-pyramidos`, `--freestanding`, and `--no-stdlib` are planning surfaces only.
+- macOS, 32-bit targets, ARM and WebAssembly are not supported.
+- `x86_64-none` compiles pure modules to objects only. It has no volatile access, atomics,
+  packed structs, `عشري`, variadic functions or standard library, and structs do not cross to
+  C++. No kernel has admitted it yet: see [freestanding-v0](FREESTANDING_V0.md).
 - The `baa update` command is implemented on Windows only.
 - Building the reference compiler requires a C toolchain. It never requires a Baa-built compiler.
 

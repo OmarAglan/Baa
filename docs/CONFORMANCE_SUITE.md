@@ -93,7 +93,7 @@ Conformance suite versions track language contracts, not compiler implementation
 |---|---|
 | `conformance-v0` | current tests, not fully stable |
 | `conformance-v1` | v0.9 stable beta language baseline |
-| `freestanding-v0` | post-v0.9 experimental OS profile tests |
+| `freestanding-v0` | `x86_64-none` objects, refusals and C++ boundary (`tests/test_freestanding.py`) |
 
 ---
 

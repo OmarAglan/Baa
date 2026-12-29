@@ -77,7 +77,13 @@ static void isel_lower_ret(ISelCtx *ctx, IRInst *inst)
         else
         {
             // نضع القيمة المرجعة في سجل خاص (سيصبح RAX في تخصيص السجلات)
-            MachineOperand ret_reg = mach_op_vreg(isel_abi_ret_vreg(cc), isel_type_bits(rt));
+            int bits = isel_type_bits(rt);
+            if (isel_must_extend_at_boundary(ctx, rt))
+            {
+                val = isel_extend_at_boundary(ctx, val, rt);
+                bits = 64;
+            }
+            MachineOperand ret_reg = mach_op_vreg(isel_abi_ret_vreg(cc), bits);
             isel_emit_comment(ctx, MACH_MOV, ret_reg, val, mach_op_none(),
                               "// قيمة الإرجاع → RAX");
         }

@@ -105,8 +105,10 @@ Every mode also runs `tests/test_nazm_emitter.py`. When both binaries are availa
 the GAS baseline without fallback. It also repeats normal Nazm source, object, and manifest
 generation byte-for-byte while physical intermediate filenames remain process-unique.
 Every mode also runs `tests/test_target_specs.py`, which validates the hosted
-`x86_64-windows`/`x86_64-linux` descriptors and keeps the `i386` planning descriptors
-explicitly experimental and freestanding.
+`x86_64-windows`/`x86_64-linux` descriptors and the freestanding `x86_64-none` descriptor.
+The Nazm shadow jobs in CI also run `tests/test_freestanding.py`: admission tests 1 to 3 of
+`docs/FREESTANDING_V0.md`. It needs `BAA`, `BAA_NAZM`, `objdump`, `clang++` and `ld.lld`; a
+missing tool skips its tests unless `BAA_FREESTANDING_REQUIRE_TOOLS=1`.
 The integration and negative suites also lock the v0.6.4 text-helper contract for empty strings,
 prefix comparison signs, copy ownership, and bad `طول_نص`/`قارن_نص`/`نسخ_نص` calls.
 

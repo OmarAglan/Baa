@@ -459,6 +459,14 @@ jobs:
           BAA_NAZM: ${{ github.workspace }}\Nazm\build\nazm.exe
           NAZM: ${{ github.workspace }}\Nazm\build\nazm.exe
         run: python tests/test_nazm_emitter.py -v
+      - name: Freestanding objects, refusals and C++ boundary
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+          BAA: ${{ github.workspace }}\build\baa.exe
+          BAA_NAZM: ${{ github.workspace }}\Nazm\build\nazm.exe
+          BAA_FREESTANDING_REQUIRE_TOOLS: "1"
+        run: python tests/test_freestanding.py -v
 
   nazm-shadow-linux:
     runs-on: ubuntu-latest
@@ -485,3 +493,12 @@ jobs:
           BAA_NAZM: ${{ github.workspace }}/Nazm/build/nazm
           NAZM: ${{ github.workspace }}/Nazm/build/nazm
         run: python3 tests/test_nazm_emitter.py -v
+      - name: Freestanding objects, refusals and C++ boundary
+        env:
+          PYTHONUTF8: "1"
+          BAA: ${{ github.workspace }}/build-linux/baa
+          BAA_NAZM: ${{ github.workspace }}/Nazm/build/nazm
+          BAA_FREESTANDING_REQUIRE_TOOLS: "1"
+        run: |
+          command -v ld.lld ld.lld-18 || sudo apt-get install -y lld
+          python3 tests/test_freestanding.py -v

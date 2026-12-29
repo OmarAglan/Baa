@@ -408,6 +408,11 @@ static int baa_main(int argc, char **argv)
         return main_cleanup_and_return(&config, &cli, NULL, 0, config.output_file,
                                        output_file_owned, BAA_COMPILER_EXIT_INVALID_INVOCATION);
     }
+    if (!driver_freestanding_options_ok(&config, input_files, input_count))
+    {
+        return main_cleanup_and_return(&config, &cli, NULL, 0, config.output_file,
+                                       output_file_owned, BAA_COMPILER_EXIT_UNSUPPORTED);
+    }
     if (config.nazm_shadow_executable && input_count != 1)
     {
         fprintf(stderr, "خطأ: --nazm-shadow يدعم ملف باء واحدا في الشريحة الأولى.\n");

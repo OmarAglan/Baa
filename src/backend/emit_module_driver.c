@@ -96,7 +96,8 @@ bool emit_module_ex2(MachineModule* module, FILE* out, bool debug_info,
     g_emit_current_func_uid = 0;
 
     // 1. قسم البيانات الثابتة (صيغ الطباعة)
-    emit_rdata_section(out);
+    if (!baa_target_is_freestanding(g_emit_target))
+        emit_rdata_section(out);
 
     // 2. قسم البيانات العامة (المتغيرات)
     emit_data_section(module, out);

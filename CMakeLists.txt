@@ -86,6 +86,7 @@ endif()
 # List of source files
 set(SOURCES
     src/frontend/analysis.c    # Semantic Analysis module
+    src/frontend/freestanding_check.c # x86_64-none language checks
     src/frontend/language_profile.c # Central language/completion metadata
     src/frontend/formatter.c  # Canonical source formatting for tools
     src/frontend/source_tokens.c  # Raw source token stream for tooling
@@ -126,6 +127,7 @@ set(SOURCES
     src/backend/regalloc.c    # Register allocation (v0.3.2.2)
     src/backend/emit.c        # Code emission (v0.3.2.3)
     src/backend/emit_nazm.c   # Canonical Arabic Nazm source emission
+    src/backend/freestanding.c # x86_64-none module checks
     src/backend/target.c      # Target abstraction (v0.3.2.8.1)
     src/frontend/lexer.c
     src/driver/main.c
@@ -136,6 +138,7 @@ set(SOURCES
     src/driver/driver_time.c
     src/driver/driver_toolchain.c
     src/driver/driver_nazm.c
+    src/driver/driver_freestanding.c
     src/driver/driver_startup.c
     src/driver/driver_pipeline.c
     src/driver/driver_symbols.c

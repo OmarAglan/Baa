@@ -15,6 +15,7 @@
 typedef enum {
     BAA_TARGET_X86_64_WINDOWS = 0,
     BAA_TARGET_X86_64_LINUX   = 1,
+    BAA_TARGET_X86_64_NONE    = 2,
 } BaaTargetKind;
 
 typedef struct BaaTarget BaaTarget;
@@ -33,5 +34,10 @@ bool baa_target_is_windows(const BaaTarget* target);
  * @brief هل الهدف الحالي هو Linux x64.
  */
 bool baa_target_is_linux(const BaaTarget* target);
+
+/**
+ * @brief هل الهدف بلا نظام تشغيل (العقد في docs/FREESTANDING_V0.md)؟
+ */
+bool baa_target_is_freestanding(const BaaTarget* target);
 
 #endif

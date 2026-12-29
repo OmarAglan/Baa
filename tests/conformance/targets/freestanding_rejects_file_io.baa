@@ -1,8 +1,8 @@
 // RUN: expect-fail
-// FLAGS: --target=i386-elf --freestanding --no-stdlib --check
-// EXPECT: hosted-only
+// FLAGS: --target=x86_64-none --check
+// EXPECT: B1200
+// EXPECT: فتح_ملف
 
-صحيح الرئيسية() {
+عدم افتح() {
     عدم* ملف = فتح_ملف("x.txt", "قراءة").
-    إرجع ٠.
 }

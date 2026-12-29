@@ -102,6 +102,11 @@ static void isel_lower_call(ISelCtx *ctx, IRInst *inst)
         if (locs[i].kind == ARG_GPR)
         {
             int bits = at ? isel_type_bits(at) : 64;
+            if (isel_must_extend_at_boundary(ctx, at))
+            {
+                arg = isel_extend_at_boundary(ctx, arg, at);
+                bits = 64;
+            }
             MachineOperand param_reg = mach_op_vreg(isel_abi_arg_vreg(cc, locs[i].idx), bits);
             isel_emit(ctx, MACH_MOV, param_reg, arg, mach_op_none());
         }
@@ -160,6 +165,8 @@ static void isel_lower_call(ISelCtx *ctx, IRInst *inst)
         IRType *at = (inst->call_args && inst->call_args[i])
             ? inst->call_args[i]->type : NULL;
         bool is_f64 = (at && at->kind == IR_TYPE_F64);
+        if (isel_must_extend_at_boundary(ctx, at))
+            arg = isel_extend_at_boundary(ctx, arg, at);
         arg = is_f64
             ? isel_materialize_imm_to_gpr64(ctx, arg)
             : isel_extend_to_gpr64(ctx, arg, at);
@@ -241,6 +248,9 @@ static int isel_is_tailcall_pair(ISelCtx *ctx, IRInst *call, IRInst *ret)
     if (ret->op != IR_OP_RET)
         return 0;
     if (!call->call_target)
+        return 0;
+    // نتيجة النداء الضيقة تُمدد هنا قبل إرجاعها، فلا نقفز بدل النداء.
+    if (isel_must_extend_at_boundary(ctx, call->type))
         return 0;
 
     // النداء_الذيلي مع معاملات مكدس قد يكون ممكناً، لكن سيتم التحقق منه في مرحلة الخفض.
@@ -373,6 +383,11 @@ static bool isel_lower_tailcall(ISelCtx *ctx, IRInst *call)
         if (locs[i].kind == ARG_GPR)
         {
             int bits = at ? isel_type_bits(at) : 64;
+            if (isel_must_extend_at_boundary(ctx, at))
+            {
+                arg = isel_extend_at_boundary(ctx, arg, at);
+                bits = 64;
+            }
             MachineOperand param_reg = mach_op_vreg(isel_abi_arg_vreg(cc, locs[i].idx), bits);
             isel_emit(ctx, MACH_MOV, param_reg, arg, mach_op_none());
         }
@@ -429,6 +444,8 @@ static bool isel_lower_tailcall(ISelCtx *ctx, IRInst *call)
             IRType *at = (call->call_args && call->call_args[i])
                 ? call->call_args[i]->type : NULL;
             bool is_f64 = (at && at->kind == IR_TYPE_F64);
+            if (isel_must_extend_at_boundary(ctx, at))
+                arg = isel_extend_at_boundary(ctx, arg, at);
             arg = is_f64
                 ? isel_materialize_imm_to_gpr64(ctx, arg)
                 : isel_extend_to_gpr64(ctx, arg, at);

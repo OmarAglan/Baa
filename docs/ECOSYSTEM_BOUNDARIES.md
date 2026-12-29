@@ -217,15 +217,11 @@ PyramidOS owns:
 - drivers,
 - VFS/storage/shell/userland roadmap.
 
-Baa may later support PyramidOS through:
+Baa supports PyramidOS through `--target=x86_64-none`, which writes objects only
+and follows [freestanding-v0](FREESTANDING_V0.md). It may later add:
 
-- `--freestanding`,
-- `--no-stdlib`,
-- `--target=i386-elf`,
-- `--target=i386-pyramidos`,
-- object-only output,
 - volatile/packed/aligned/section controls,
-- mixed C/Baa kernel smoke tests.
+- mixed C++/Baa kernel smoke tests, run by PyramidOS.
 
 PyramidOS kernel core should not move to Baa until the freestanding profile passes dedicated QEMU boot tests.
 

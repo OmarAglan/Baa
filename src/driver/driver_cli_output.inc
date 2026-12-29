@@ -48,7 +48,7 @@ void driver_print_help(void)
     printf("  -O1            Basic optimization (default)\n");
     printf("  -O2            Full optimization (+ CSE)\n");
     printf("  -funroll-loops  Unroll small constant-count loops (after Out-of-SSA)\n");
-    printf("  --target=<t>    Target: x86_64-windows | x86_64-linux\n");
+    printf("  --target=<t>    Target: x86_64-windows | x86_64-linux | x86_64-none\n");
     printf("  --target-info=json  Print stable host/target capabilities as JSON\n");
     printf("  --sdk-info=json     Print the SDK paths and tools this compiler uses as JSON\n");
     printf("  -fPIC           Emit PIC-friendly code (ELF/Linux)\n");
@@ -101,6 +101,8 @@ static void print_target_record_json(const BaaTarget *target,
 {
     bool is_host = target && host && target->kind == host->kind;
     bool is_linux = baa_target_is_linux(target);
+    // بلا نظام تشغيل: نظم يكتب الكائن على كل مضيف، والربط على المستهلك.
+    bool is_none = baa_target_is_freestanding(target);
 
     printf("    {\n");
     printf("      \"name\": \"%s\",\n", target->name);
@@ -110,10 +112,10 @@ static void print_target_record_json(const BaaTarget *target,
     printf("      \"is_host\": %s,\n", is_host ? "true" : "false");
     printf("      \"capabilities\": {\n");
     printf("        \"assembly\": true,\n");
-    printf("        \"object\": %s,\n", is_host ? "true" : "false");
+    printf("        \"object\": %s,\n", is_host || is_none ? "true" : "false");
     printf("        \"link\": %s,\n", is_host ? "true" : "false");
-    printf("        \"libc\": true,\n");
-    printf("        \"stdlib\": true,\n");
+    printf("        \"libc\": %s,\n", is_none ? "false" : "true");
+    printf("        \"stdlib\": %s,\n", is_none ? "false" : "true");
     printf("        \"pic\": %s,\n", is_linux ? "true" : "false");
     printf("        \"pie\": %s,\n", is_linux ? "true" : "false");
     printf("        \"stack_protector\": %s,\n", is_linux ? "true" : "false");
@@ -130,6 +132,7 @@ void driver_print_target_info_json(const BaaTarget *selected_target)
     const BaaTarget *selected = selected_target ? selected_target : host;
     const BaaTarget *windows_target = baa_target_builtin_windows_x86_64();
     const BaaTarget *linux_target = baa_target_builtin_linux_x86_64();
+    const BaaTarget *none_target = baa_target_builtin_none_x86_64();
 
     printf("{\n");
     printf("  \"schema_version\": \"target-info-v1\",\n");
@@ -138,7 +141,8 @@ void driver_print_target_info_json(const BaaTarget *selected_target)
     printf("  \"selected_target\": \"%s\",\n", selected->name);
     printf("  \"targets\": [\n");
     print_target_record_json(windows_target, host, true);
-    print_target_record_json(linux_target, host, false);
+    print_target_record_json(linux_target, host, true);
+    print_target_record_json(none_target, host, false);
     printf("  ]\n");
     printf("}\n");
 }
@@ -208,6 +212,34 @@ static const DiagnosticExplainEntry g_diagnostic_explain_entries[] = {
         "تحذير مقارنة موقّع/غير موقّع",
         "المقارنة تمزج بين نوع عددي موقّع وآخر غير موقّع.",
         "وحّد إشارة النوعين أو استخدم تحويلاً صريحاً ومدروساً."
+    },
+    {
+        "B1200",
+        "semantic",
+        "بنية لا تعمل بلا نظام تشغيل",
+        "الهدف x86_64-none ينتج وحدة تعمل داخل نواة: لا مكتبة سي ولا وقت تشغيل باء ولا سجلات عشرية ولا نقطة دخول.",
+        "انقل هذه البنية إلى برنامج مستضاف، أو صرّح بدالة تقدمها النواة ونادها. القائمة الكاملة في docs/FREESTANDING_V0.md."
+    },
+    {
+        "B1201",
+        "semantic",
+        "اسم ظاهر يحجزه نظم",
+        "يجب أن تصل الأسماء الظاهرة إلى كائن x86_64-none كما كُتبت. نظم يغيّر هذا الاسم لأنه اسم سجل مثل 'عداد'، أو لأنه يبدأ بـ'سجل_' أو 'مؤشر_' أو 'فهرس_'.",
+        "اختر اسماً آخر للدالة أو المتغير العام، أو اجعل المتغير 'ساكن' إن لم تكن سي++ تحتاجه."
+    },
+    {
+        "B4001",
+        "backend",
+        "إطار مكدس أكبر من المسموح",
+        "إطار الدالة أكبر من ٤٠٩٦ بايت في الهدف x86_64-none، وقد يقفز فوق صفحة الحراسة التي تلي مكدس النواة.",
+        "انقل المصفوفات الكبيرة إلى تخزين 'ساكن' أو خذ مخزناً من المنادي."
+    },
+    {
+        "B4002",
+        "backend",
+        "رمز مستضاف في وحدة بلا نظام تشغيل",
+        "خفض هذه الجملة يحتاج رمزاً لم يصرح به المصدر، والهدف x86_64-none لا يقدمه.",
+        "استبدل البنية بأخرى لا تحتاج نداء، أو اكتب الدالة بنفسك."
     },
 };
 
